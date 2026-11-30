@@ -1,0 +1,167 @@
+/* Rom 2 – nordlys-tema */
+
+body.theme-aurora::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: 320px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 80% at 20% 0%, #5ee6c033, transparent 70%),
+    radial-gradient(50% 70% at 75% 0%, #b48cff2b, transparent 70%);
+  filter: blur(10px);
+}
+
+.rudolf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.rudolf svg {
+  width: 200px;
+  max-width: 50%;
+  flex: none;
+}
+.nose {
+  fill: #3a0d10;
+  transition: fill 0.04s;
+}
+.nose.on {
+  fill: #ff2b3b;
+  filter: drop-shadow(0 0 14px #ff2b3b) drop-shadow(0 0 30px #ff2b3b);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.map-wrap {
+  background: #04101f;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+  margin: 14px 0;
+}
+.map-wrap svg {
+  display: block;
+  width: 100%;
+  max-height: 72vh;
+}
+.map-wrap .edge {
+  stroke: #4b6c9b;
+  stroke-width: 2;
+}
+.map-wrap .w {
+  fill: #f6c34a;
+  font: 600 15px var(--mono);
+  paint-order: stroke;
+  stroke: #04101f;
+  stroke-width: 5px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.map-wrap .city circle {
+  fill: #9fb0cc;
+}
+.map-wrap .city.stop circle {
+  fill: #5ee6c0;
+}
+.map-wrap .city.start circle,
+.map-wrap .city.end circle {
+  fill: #e8414f;
+}
+.map-wrap .city text {
+  fill: #e9eef7;
+  font: 600 15px var(--sans);
+  paint-order: stroke;
+  stroke: #04101f;
+  stroke-width: 4px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.clues {
+  padding-left: 22px;
+}
+.clues li {
+  margin: 3px 0;
+}
+
+table.items {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+table.items th,
+table.items td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+table.items td.num,
+table.items th.num {
+  text-align: right;
+  font-family: var(--mono);
+}
+table.items tr.picked {
+  background: #5ee6c01f;
+}
+table.items input {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+}
+.sum {
+  font-family: var(--mono);
+  margin-top: 10px;
+}
+.sum .over {
+  color: var(--bad);
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.grid-help table {
+  border-collapse: collapse;
+  min-width: 480px;
+  width: 100%;
+  font-size: 14px;
+}
+.grid-help th,
+.grid-help td {
+  border: 1px solid var(--line);
+  padding: 4px;
+  text-align: center;
+}
+.grid-help td button {
+  width: 100%;
+  min-height: 26px;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.muted {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.rudolf > div {
+  flex: 1 1 260px;
+}

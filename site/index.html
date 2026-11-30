@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Julegåten</title>
+    <meta name="description" content="Digitale escaperooms for team – tre julegåter som krever hjernekraft." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="theme-landing">
+    <div class="snow" aria-hidden="true"></div>
+    <main class="wrap">
+      <header class="hero">
+        <h1>Julegåten</h1>
+        <p>
+          Tre digitale escaperooms for team på 3–5 personer. Hvert rom består av flere låser som må
+          åpnes i rekkefølge. Dere trenger logikk, samarbeid – og kanskje nettleserens utviklerverktøy.
+        </p>
+      </header>
+
+      <nav class="rooms" aria-label="Rom">
+        <a class="room-card" href="rom1/" data-room="rom1">
+          <span class="icon">💻</span>
+          <h2>Grinchens bakdør</h2>
+          <p>Grinchen har hacket nissens gaveserver. Kildekode, konsoll, chiffer og logikk.</p>
+          <span class="meta">5 låser · ⭐⭐⭐ · laptop anbefalt</span>
+        </a>
+        <a class="room-card" href="rom2/" data-room="rom2">
+          <span class="icon">🦌</span>
+          <h2>Reinsdyr-logistikk</h2>
+          <p>Sledesentralen har krasjet. Morse, ruteplanlegging, gavelogikk og en overlastet slede.</p>
+          <span class="meta">4 låser · ⭐⭐⭐</span>
+        </a>
+        <a class="room-card" href="rom3/" data-room="rom3">
+          <span class="icon">🕵️</span>
+          <h2>Mysteriet på verkstedet</h2>
+          <p>Hvem saboterte pakkebåndet? Vitneavhør, en «ødelagt» dørlogg og en kodet lapp.</p>
+          <span class="meta">3 låser · ⭐⭐⭐ · laptop anbefalt</span>
+        </a>
+      </nav>
+
+      <section class="rules">
+        <h2>Regler</h2>
+        <ul>
+          <li>Del gjerne skjermen og fordel oppgaver – flere hoder tenker bedre enn ett.</li>
+          <li>Alt dere trenger finnes på siden (eller «bak» den). Penn og papir er lov. Google er lov.</li>
+          <li>Feil svar gir en kort ventetid. Hint koster 2 minutter ekstra på sluttiden.</li>
+          <li>Store/små bokstaver, mellomrom og tegnsetting i svarene spiller ingen rolle.</li>
+        </ul>
+      </section>
+    </main>
+    <script type="module">
+      import { initGm, rooms } from './js/gm.js';
+      import { loadProgress } from './js/storage.js';
+      initGm();
+      for (const r of rooms) {
+        const p = loadProgress(r.id);
+        const meta = document.querySelector(`[data-room="${r.id}"] .meta`);
+        if (p.solved >= r.locks.length) meta.textContent = '✅ Fullført!';
+        else if (p.solved > 0) meta.textContent = `🔓 ${p.solved}/${r.locks.length} låser åpnet`;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+/* Rom 3 – noir/detektiv-tema */
+
+.room-head h1 {
+  font-family: 'Special Elite', var(--display);
+}
+
+.statements {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+.statement {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  align-items: center;
+  background: #0004;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.statement .avatar {
+  font-size: 2rem;
+  text-align: center;
+}
+.statement strong {
+  display: block;
+  color: var(--accent);
+}
+.statement q {
+  font-family: 'Special Elite', var(--sans);
+  font-size: 1.05rem;
+}
+
+.paper {
+  font-family: 'Special Elite', var(--mono);
+  background: #efe4cf;
+  color: #2a1f16;
+  border-radius: 4px;
+  padding: 18px 20px;
+  box-shadow: 0 8px 20px #0008;
+  transform: rotate(-0.6deg);
+  margin: 16px 0;
+  white-space: pre-wrap;
+}
+
+.broken {
+  position: relative;
+  font-family: var(--mono);
+  background: #050505;
+  color: #5f5;
+  border: 6px solid #333;
+  border-radius: 14px;
+  padding: 24px;
+  overflow: hidden;
+  min-height: 140px;
+}
+.broken::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, #fff1 0 1px, transparent 1px 3px);
+  animation: flicker 0.15s infinite;
+  pointer-events: none;
+}
+.broken .err {
+  color: #f55;
+  font-size: 1.2rem;
+}
+@keyframes flicker {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.note {
+  background: #f4ecd8;
+  color: #221;
+  border-radius: 3px;
+  padding: 22px 18px;
+  box-shadow: 0 10px 24px #0009;
+  transform: rotate(0.5deg);
+  margin: 16px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  font-size: clamp(20px, 3.2vw, 28px);
+  line-height: 1.2;
+}
+.note .word {
+  white-space: nowrap;
+}
+.torn {
+  display: inline-flex;
+  gap: 14px;
+  background: #f4ecd8;
+  color: #221;
+  padding: 10px 16px 14px;
+  clip-path: polygon(0 0, 100% 4%, 97% 100%, 70% 92%, 40% 100%, 8% 90%);
+  font-family: 'Special Elite', var(--mono);
+  font-size: 1.2rem;
+}
+.decoder {
+  margin-top: 14px;
+}
+.decoder summary {
+  cursor: pointer;
+}
+.decoder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.decoder-grid label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.4rem;
+}
+.decoder-grid input {
+  width: 36px;
+  font: 600 1rem var(--mono);
+  text-transform: uppercase;
+  text-align: center;
+  background: #0006;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px;
+}
+.preview {
+  font-family: var(--mono);
+  background: #0006;
+  border-radius: 8px;
+  padding: 12px;
+  white-space: pre-wrap;
+  letter-spacing: 0.08em;
+}
+.muted {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
