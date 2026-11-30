@@ -1,0 +1,20 @@
+{
+  "name": "julekalender-andre-fredag",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Julegåten – tre digitale escaperooms for team, hostet på GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "hash": "node scripts/hash.mjs",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node scripts/hash.mjs --check && node --test tests/answers.test.mjs tests/puzzles.test.mjs",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

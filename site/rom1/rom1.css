@@ -1,0 +1,153 @@
+/* Rom 1 – terminal-tema */
+
+.hidden-ink {
+  color: var(--bg);
+  text-align: center;
+  margin-top: 60px;
+  user-select: text;
+}
+.hidden-ink::selection {
+  color: #000;
+  background: var(--accent);
+}
+
+.screen {
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  color: var(--accent);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--accent) 60%, transparent);
+  white-space: pre-wrap;
+  font-size: 14px;
+  overflow-x: auto;
+}
+.screen .red {
+  color: var(--accent-2);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--accent-2) 60%, transparent);
+}
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Adventskalender */
+.cipher {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+.calendar {
+  max-width: 600px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+  perspective: 800px;
+}
+.door {
+  position: relative;
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.door .face,
+.door .inside {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  backface-visibility: hidden;
+  transition: transform 0.5s;
+}
+.door .face {
+  background: repeating-linear-gradient(45deg, #b3202c 0 10px, #c8323e 10px 20px);
+  border: 2px solid #f6c34a;
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(14px, 3vw, 22px);
+  text-shadow: 0 1px 2px #000;
+}
+.door .inside {
+  background: #031;
+  border: 2px dashed var(--accent);
+  transform: rotateY(180deg);
+  font-size: clamp(20px, 4vw, 34px);
+  color: var(--accent);
+}
+.door .inside small {
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.door.open .face {
+  transform: rotateY(-180deg);
+}
+.door.open .inside {
+  transform: rotateY(0);
+}
+
+/* Logikkgåte */
+.clues {
+  counter-reset: clue;
+  list-style: none;
+  padding: 0;
+}
+.clues li {
+  counter-increment: clue;
+  padding: 4px 0 4px 36px;
+  position: relative;
+}
+.clues li::before {
+  content: counter(clue) '.';
+  position: absolute;
+  left: 0;
+  width: 28px;
+  text-align: right;
+  color: var(--accent);
+}
+.grid-help {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+.grid-help table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 560px;
+  font-size: 14px;
+}
+.grid-help th,
+.grid-help td {
+  border: 1px solid var(--line);
+  padding: 6px;
+  text-align: center;
+}
+.grid-help select {
+  width: 100%;
+  background: #000;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  padding: 4px;
+}
+.muted {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.finale .screen {
+  text-align: left;
+}
