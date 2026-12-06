@@ -1,0 +1,149 @@
+/* Rom 5 – postkontor-tema */
+
+.letter {
+  max-width: 620px;
+  margin: 16px 0;
+  padding: 22px 24px 18px;
+  background: #fffdf6;
+  color: #26304d;
+  border-radius: 4px;
+  box-shadow: 0 10px 26px #0009;
+  transform: rotate(0.4deg);
+  font-family: 'Mountains of Christmas', 'Comic Sans MS', cursive;
+  font-size: clamp(1.05rem, 3.6vw, 1.3rem);
+  line-height: 1.45;
+  background-image: repeating-linear-gradient(180deg, transparent 0 31px, #c9d6ef 31px 32px);
+}
+.letter p {
+  margin: 0 0 2px;
+}
+.letter .ps {
+  margin-top: 14px;
+  font-size: 0.9em;
+  color: #6a7391;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 10px 6px;
+  min-width: 640px;
+  margin: 14px 0;
+}
+.flow .node {
+  background: #0005;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+.flow .node .yn {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--accent-2);
+  font-weight: 600;
+}
+.flow .shelf {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-color: var(--accent);
+  padding: 6px 2px;
+}
+.flow .shelf span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.flow .shelf b {
+  font: 700 1.4rem var(--mono);
+}
+
+.pile {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.envelope {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  background: #f4efe2;
+  color: #2a2f45;
+  border-radius: 6px;
+  box-shadow: 0 6px 14px #0007;
+  font-size: 0.92rem;
+}
+.envelope small {
+  color: #7b8099;
+}
+.stamp {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 30px;
+  border: 3px dotted #fff;
+  outline: 1px solid #0002;
+}
+.stamp-rødt {
+  background: #d63b3b;
+}
+.stamp-blått {
+  background: #3b6fd6;
+}
+.stamp-grønt {
+  background: #2f9d5a;
+}
+
+.village {
+  background: #0a0e1f;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+  margin: 14px 0;
+}
+.village svg {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+}
+.village .street {
+  stroke: #46507f;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.village .street.used {
+  stroke: var(--accent-2);
+}
+.village .place {
+  cursor: pointer;
+}
+.village .place circle {
+  fill: #9aa6d6;
+  stroke: #0a0e1f;
+  stroke-width: 3;
+}
+.village .place:hover circle,
+.village .place:focus circle {
+  fill: #fff;
+}
+.village .place.start circle {
+  fill: var(--ok);
+}
+.village .place.current circle {
+  fill: var(--accent);
+}
+.village .place text {
+  fill: #e9eef7;
+  font: 600 15px var(--sans);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #0a0e1f;
+  stroke-width: 4px;
+}

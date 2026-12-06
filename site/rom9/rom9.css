@@ -1,0 +1,171 @@
+/* Rom 9 – arkiv-tema */
+
+.room-head h1 {
+  font-family: 'Special Elite', var(--display);
+}
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 16px 0;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, #a0703f, #7a4f27);
+  border-radius: 3px;
+  box-shadow: 0 6px 16px #0008;
+}
+.strip span {
+  width: 1.15em;
+  text-align: center;
+  font: 700 1rem 'Special Elite', var(--mono);
+  color: #fbe9c8;
+}
+.faces {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.faces input {
+  flex: 1 1 160px;
+  accent-color: var(--accent);
+}
+.wrapped {
+  margin-top: 12px;
+  font: 700 1.1rem var(--mono);
+  overflow-x: auto;
+}
+.wrapped div {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  width: max-content;
+}
+.wrapped span {
+  width: 1.5em;
+  text-align: center;
+  padding: 3px 0;
+}
+
+.bell-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 16px 0;
+  font-size: 1rem;
+}
+.bell-notes .pair {
+  display: inline-flex;
+  gap: 10px;
+  padding: 4px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+.bell-notes .pair > span {
+  display: inline-flex;
+  gap: 3px;
+}
+.bell-notes i {
+  font-style: normal;
+}
+.bell-box {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.big-bell {
+  font-size: 3.4rem;
+  transform-origin: 50% 0;
+  display: inline-block;
+}
+.big-bell.ring {
+  animation: ring 0.4s ease-in-out;
+}
+@keyframes ring {
+  25% {
+    transform: rotate(18deg);
+  }
+  75% {
+    transform: rotate(-18deg);
+  }
+}
+
+.lsudoku {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 48px);
+  grid-auto-rows: 48px;
+  width: max-content;
+  margin: 16px 0;
+  border: 3px solid var(--accent);
+  border-radius: 4px;
+  background: #efe2c4;
+  color: #2a1f12;
+}
+.lsudoku .sq {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b9a57c;
+  font: 700 1.35rem 'Special Elite', var(--mono);
+}
+.lsudoku .sq.br {
+  border-right: 3px solid #6d5a36;
+}
+.lsudoku .sq.bb {
+  border-bottom: 3px solid #6d5a36;
+}
+.lsudoku .sq.given {
+  color: #2a1f12;
+}
+.lsudoku .sq.seal::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e05656, #9b1c1c 70%);
+  opacity: 0.85;
+}
+.lsudoku input {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: #1a3d8f;
+  font: inherit;
+  text-align: center;
+  text-transform: uppercase;
+}
+.lsudoku .seal input {
+  color: #fff;
+}
+
+.diary {
+  margin: 16px 0;
+  padding: 18px 22px;
+  background: #f1e6cc;
+  color: #2a1f12;
+  border-radius: 4px;
+  box-shadow: 0 10px 24px #0009;
+  font-family: 'Special Elite', var(--mono);
+  transform: rotate(-0.3deg);
+}
+.diary .date {
+  margin: 0 0 8px;
+  text-align: right;
+  font-style: italic;
+}
+.diary ol {
+  margin: 0;
+  padding-left: 30px;
+}
+.diary li {
+  margin: 4px 0;
+}
+.codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.codes code {
+  font-size: 1rem;
+}

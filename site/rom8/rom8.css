@@ -1,0 +1,146 @@
+/* Rom 8 – fabrikk-tema */
+
+.string {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 18px 0;
+  padding: 18px 14px;
+  background: #07040f;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background-image: linear-gradient(180deg, transparent 49%, #3a2d5c 49% 51%, transparent 51%);
+}
+.string .group {
+  display: inline-flex;
+  gap: 6px;
+}
+.bulb-s {
+  display: inline-block;
+  width: 16px;
+  height: 22px;
+  border-radius: 50% 50% 45% 45%;
+  background: #2b2340;
+  box-shadow: inset 0 -3px 0 #0006;
+}
+.bulb-s.on {
+  background: #ffd23f;
+  box-shadow: 0 0 10px #ffd23f, 0 0 22px #ffb30080;
+  animation: twinkle 1.6s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+.bulb-s.sep {
+  background: #3ad17a;
+  width: 10px;
+  height: 14px;
+  box-shadow: 0 0 8px #3ad17a;
+  margin: 0 4px;
+}
+@keyframes twinkle {
+  50% {
+    filter: brightness(1.35);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bulb-s.on {
+    animation: none;
+  }
+}
+
+.board {
+  background: #062b1b;
+  color: #b8ffd8;
+  border: 2px solid #0f5a37;
+  font-size: 15px;
+  background-image: radial-gradient(#0f5a37 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.legend-gates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 4px 16px;
+  font-size: 0.92rem;
+}
+
+.nonogram {
+  border-collapse: collapse;
+  margin: 14px 0;
+}
+.nonogram th {
+  font: 600 0.78rem var(--mono);
+  color: var(--muted);
+  padding: 1px 3px;
+}
+.nonogram th.cc {
+  vertical-align: bottom;
+  text-align: center;
+  min-width: 22px;
+}
+.nonogram th.rc {
+  text-align: right;
+  white-space: nowrap;
+  padding-right: 8px;
+}
+.nonogram td {
+  padding: 0;
+  border: 1px solid var(--line);
+}
+.nonogram td.thick {
+  border-right: 2px solid var(--muted);
+}
+.ng-cell {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  padding: 0;
+  background: #0007;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.ng-cell[data-s='1'] {
+  background: var(--accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.ng-cell[data-s='2']::after {
+  content: '×';
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: 22px repeat(5, 48px);
+  grid-auto-rows: 48px;
+  gap: 6px;
+  align-items: center;
+  margin: 14px 0;
+}
+.panel-grid .lbl {
+  text-align: center;
+  font: 600 0.9rem var(--mono);
+  color: var(--muted);
+}
+.bulb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid #3a2d5c;
+  background: #1a1330;
+  cursor: pointer;
+}
+.bulb.on {
+  background: radial-gradient(circle at 40% 35%, #fff6c2, #ffd23f 45%, #e09a00);
+  box-shadow: 0 0 16px #ffd23f;
+}
+.bulb.mark::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-2);
+}

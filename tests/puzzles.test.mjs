@@ -7,13 +7,32 @@ import { normalize } from '../site/js/crypto.js';
 import * as r1 from '../site/rom1/data.js';
 import * as r2 from '../site/rom2/data.js';
 import * as r3 from '../site/rom3/data.js';
+import * as r4 from '../site/rom4/data.js';
+import * as r5 from '../site/rom5/data.js';
+import * as r6 from '../site/rom6/data.js';
+import * as r7 from '../site/rom7/data.js';
+import * as r8 from '../site/rom8/data.js';
+import * as r9 from '../site/rom9/data.js';
 import { fasit, hemmeligheter } from './fasit.mjs';
 import {
+  bridgeAndTorch,
+  bridgeEscortFastest,
+  findWord,
+  graphDegrees,
   greedyKnapsack,
   greedyTour,
   knapsack,
+  losingPositions,
+  nonogramClue,
+  permutations,
+  pourPuzzle,
   shortestTour,
+  solveCodeLock,
+  solveCryptarithm,
   solveKnightsKnaves,
+  solveLightsOut,
+  solveNonogram,
+  solveSudoku,
   solveZebra,
 } from './lib/solvers.mjs';
 
@@ -278,5 +297,261 @@ describe('Rom 3 – Mysteriet på verkstedet', () => {
     const signature = [...r3.cipherWords.at(-1)].map((s) => map.get(s)).join('');
     assert.equal(signature, hemmeligheter.rom3.gjerningsnisse.toUpperCase(), 'underskriften er sabotøren');
     assert.ok(plain.includes(fasit.rom3.lapp));
+  });
+});
+
+// ======================================================================
+describe('Rom 4 – Pepperkakebakeriet', () => {
+  test('lås 1: kodelåsen har nøyaktig én løsning, og alle hintene trengs', () => {
+    assert.deepEqual(solveCodeLock(r4.codeClues, r4.codeLength), [fasit.rom4.kakeboks]);
+    r4.codeClues.forEach((_, i) => {
+      const fewer = r4.codeClues.filter((__, j) => j !== i);
+      assert.ok(solveCodeLock(fewer, r4.codeLength).length > 1, `hint ${i + 1} er overflødig`);
+    });
+  });
+
+  test('lås 2: regnestykkene gir svaret – og «fra venstre mot høyre» er en felle', () => {
+    // Løs likningene ovenfra og ned.
+    const v = {};
+    const terms = (expr) => expr.split(/\s*[+×]\s*/);
+    for (const [left, right] of r4.recipe.slice(0, -1)) {
+      const t = terms(left);
+      const unknown = t.filter((x) => !(x in v));
+      assert.equal(new Set(unknown).size, 1, `${left} skal ha én ukjent`);
+      const known = t.filter((x) => x in v).reduce((a, x) => a + v[x], 0);
+      v[unknown[0]] = (Number(right) - known) / unknown.length;
+      assert.ok(Number.isInteger(v[unknown[0]]));
+    }
+    const [lastLeft, q] = r4.recipe.at(-1);
+    assert.equal(q, '?');
+    const expr = lastLeft.replace(/[^\s+×]+/gu, (x) => String(v[x])).replace(/×/g, '*');
+    assert.equal(String(eval(expr)), fasit.rom4.oppskrift); // eslint-disable-line no-eval
+    const [a, , b, , c] = expr.split(/\s+/);
+    const leftToRight = (Number(a) + Number(b)) * Number(c);
+    assert.notEqual(String(leftToRight), fasit.rom4.oppskrift);
+  });
+
+  test('lås 3: pepperkakebyen har nøyaktig én løsning', () => {
+    const nb = (a, b) => Math.abs(a - b) === 1;
+    const clues = [
+      { uses: ['Tak'], test: (p) => p('Tak', 'grønn') === 3 },
+      { uses: ['Baker'], test: (p) => p('Baker', 'Ingrid') === p('Baker', 'Mari') + 2 },
+      { uses: ['Tak', 'Pynt'], test: (p) => p('Pynt', 'kokos') === p('Tak', 'rosa') },
+      { uses: ['Tak'], test: (p) => nb(p('Tak', 'hvit'), p('Tak', 'gul')) },
+      { uses: ['Baker', 'Pynt'], test: (p) => p('Pynt', 'sølvkuler') === p('Baker', 'Ola') },
+      { uses: ['Pynt'], test: (p) => p('Pynt', 'mandler') === p('Pynt', 'smarties') + 1 },
+      { uses: ['Baker', 'Tak'], test: (p) => p('Tak', 'hvit') === p('Baker', 'Ola') },
+    ];
+    assert.equal(clues.length, r4.town.clues.length, 'predikatene må speile hintene på siden');
+    const solutions = solveZebra(r4.town.attributes, clues);
+    assert.equal(solutions.length, 1);
+    assert.equal(solutions[0].Baker.map((n) => n[0]).join(''), fasit.rom4.pepperkakebyen);
+    assert.equal(new Set(r4.town.attributes.Baker.map((n) => n[0])).size, 4, 'unike forbokstaver');
+  });
+});
+
+// ======================================================================
+describe('Rom 5 – Nissens postkontor', () => {
+  test('lås 1: forbokstavene i brevet staver ønsket', () => {
+    const acrostic = r5.letterLines.map((l) => l[0].toUpperCase()).join('');
+    assert.equal(acrostic, fasit.rom5.brevet);
+    assert.match(r5.letterPs, /først/);
+  });
+
+  const sort = (tree, b) => (tree.hylle ? tree.hylle : sort(tree.test(b) ? tree.ja : tree.nei, b));
+
+  test('lås 2: brevene havner på hyllene som staver svaret', () => {
+    const shelves = r5.mailPile.map((b) => sort(r5.sorter, b)).join('');
+    assert.equal(shelves, fasit.rom5.sortering);
+  });
+
+  test('lås 2: spørsmålene og testene stemmer overens, og hyllene er unike', () => {
+    const leaves = [];
+    const walk = (n) => {
+      if (n.hylle) return leaves.push(n.hylle);
+      assert.ok(n.q && typeof n.test === 'function');
+      walk(n.ja);
+      walk(n.nei);
+    };
+    walk(r5.sorter);
+    assert.equal(new Set(leaves).size, leaves.length, 'hver hylle har sin egen bokstav');
+    // Grensetilfellene er med med vilje: 500 g er ikke «over 500 g», 10 år er ikke «yngre enn 10», 5000 er ikke «lavere enn 5000».
+    assert.ok(r5.mailPile.some((b) => b.vekt === 500));
+    assert.ok(r5.mailPile.some((b) => b.alder === 10));
+    assert.ok(r5.mailPile.some((b) => b.postnr === '5000'));
+    assert.ok(r5.mailPile.some((b) => b.navn.length === 4));
+  });
+
+  test('lås 3: landsbyen har en Euler-sti med nøyaktig to mulige endepunkter', () => {
+    const names = Object.keys(r5.village.nodes);
+    for (const [a, b] of r5.village.streets) assert.ok(names.includes(a) && names.includes(b), `${a}–${b}`);
+    const { connected, odd, deg } = graphDegrees(names, r5.village.streets);
+    assert.ok(connected);
+    assert.equal(odd.length, 2);
+    assert.equal(normalize(odd.join(' '), 'set'), normalize(fasit.rom5.postruten, 'set'));
+    assert.equal(deg.Postkontoret % 2, 0, 'postkontoret er fellen, ikke svaret');
+  });
+});
+
+// ======================================================================
+describe('Rom 6 – Julemarkedet', () => {
+  test('lås 1: hvert ord finnes nøyaktig én gang, og restbokstavene staver svaret', () => {
+    const size = r6.wordGrid.length;
+    assert.ok(r6.wordGrid.every((r) => [...r].length === size), 'kvadratisk rutenett');
+    const covered = new Set();
+    for (const w of r6.wordList) {
+      const hits = findWord(r6.wordGrid, w);
+      assert.equal(hits.length, 1, `${w} finnes ${hits.length} ganger`);
+      hits[0].forEach(([r, c]) => covered.add(r * size + c));
+    }
+    const rest = [...r6.wordGrid.join('')].filter((_, i) => !covered.has(i)).join('');
+    assert.equal(rest, fasit.rom6.ordsok);
+  });
+
+  test('lås 2: mini-sudokuen har én løsning, og stjernerutene gir koden', () => {
+    const solutions = solveSudoku(r6.sudoku, ['1', '2', '3', '4'], 2, 2);
+    assert.equal(solutions.length, 1);
+    for (const [r, c] of r6.sudokuStars) assert.equal(r6.sudoku[r][c], '.', 'stjerneruter skal være tomme');
+    assert.equal(r6.sudokuStars.map(([r, c]) => solutions[0][r][c]).join(''), fasit.rom6.kodelas);
+  });
+
+  test('lås 3: køen har nøyaktig én rekkefølge, og alle hintene trengs', () => {
+    const clues = [
+      (p) => p.Henrik > p.Noah,
+      (p) => p.Sofie === p.Noah - 1,
+      (p) => Math.abs(p.Ida - p.Noah) === 3,
+      (p) => p.Jakob > p.Henrik,
+      (p) => Math.abs(p.Jakob - p.Ida) !== 1,
+    ];
+    assert.equal(clues.length, r6.queueClues.length);
+    const orders = permutations(r6.queueKids).map((o) => Object.fromEntries(o.map((k, i) => [k, i])));
+    const solve = (cs) => orders.filter((p) => cs.every((c) => c(p)));
+    const [only, ...rest] = solve(clues);
+    assert.equal(rest.length, 0);
+    const initials = Object.keys(only)
+      .sort((a, b) => only[a] - only[b])
+      .map((k) => k[0])
+      .join('');
+    assert.equal(initials, fasit.rom6.koen);
+    clues.forEach((_, i) => assert.ok(solve(clues.filter((__, j) => j !== i)).length > 1, `hint ${i + 1} er overflødig`));
+  });
+});
+
+// ======================================================================
+describe('Rom 7 – Ekspedisjonen', () => {
+  test('lås 1: korteste tid over broen, og «den raskeste følger alle» er en felle', () => {
+    const times = r7.bridge.hikers.map((h) => h.min);
+    const best = bridgeAndTorch(times, r7.bridge.capacity);
+    assert.equal(String(best), fasit.rom7.broen);
+    assert.ok(bridgeEscortFastest(times) > best);
+  });
+
+  test('lås 2: minste antall helletrekk', () => {
+    const { capacities, start, target } = r7.jugs;
+    assert.equal(start.reduce((a, b) => a + b), target.reduce((a, b) => a + b), 'ingenting forsvinner');
+    const { steps } = pourPuzzle(capacities, start, (s) => s.join() === target.join());
+    assert.equal(String(steps), fasit.rom7.glogg);
+  });
+
+  test('lås 3: tapsposisjonene for Grinchen er nøyaktig svaret', () => {
+    const { moves, min, max } = r7.nimGame;
+    const losing = losingPositions(max, moves).filter((n) => n >= min);
+    assert.equal(normalize(losing.join(' '), 'set'), normalize(fasit.rom7.nim, 'set'));
+  });
+
+  test('lås 4: bokstavregningen har nøyaktig én løsning', () => {
+    const { addends, sum } = r7.cryptarithm;
+    const solutions = solveCryptarithm(addends, sum);
+    assert.equal(solutions.length, 1);
+    assert.equal(String(solutions[0].num(sum)), fasit.rom7.toppen);
+  });
+});
+
+// ======================================================================
+describe('Rom 8 – Lysfabrikken', () => {
+  test('lås 1: lysslyngen er binærkode for ordet', () => {
+    assert.ok(r8.lightGroups.every((g) => /^[01]{5}$/.test(g)));
+    const word = r8.lightGroups.map((g) => String.fromCharCode(64 + parseInt(g, 2))).join('');
+    assert.equal(word, fasit.rom8.lysslynge);
+  });
+
+  test('lås 2: nøyaktig én bryterstilling tenner alle stjernene', () => {
+    const ok = [];
+    const n = r8.switches.length;
+    for (let m = 0; m < 1 << n; m++) {
+      const bits = r8.switches.map((_, i) => Boolean(m & (1 << (n - 1 - i))));
+      const v = r8.evaluateCircuit(Object.fromEntries(r8.switches.map((s, i) => [s, bits[i]])));
+      if (r8.lamps.every((l) => v[l])) ok.push(bits.map(Number).join(''));
+    }
+    assert.deepEqual(ok, [fasit.rom8.kretskort]);
+  });
+
+  test('lås 3: nonogrammet har én løsning, og den viser ordet', () => {
+    const { rows, cols } = r8.nonogram;
+    const solutions = solveNonogram(rows, cols, 2);
+    assert.equal(solutions.length, 1);
+    const [grid] = solutions;
+    // Mørke kolonner deler bildet i bokstaver på 3 × 5 ruter.
+    const FONT = {
+      B: ['110', '101', '110', '101', '110'],
+      I: ['111', '010', '010', '010', '111'],
+      K: ['101', '101', '110', '101', '101'],
+      L: ['100', '100', '100', '100', '111'],
+      N: ['110', '101', '101', '101', '101'],
+    };
+    const word = fasit.rom8.pixelpynt;
+    const expected = FONT.B.map((_, r) => [...word].map((ch) => FONT[ch][r]).join('0'));
+    assert.deepEqual(grid.map((r) => r.join('')), expected);
+    assert.deepEqual(grid.map(nonogramClue), rows);
+  });
+
+  test('lås 4: korteste løsning på kontrollpanelet er entydig', () => {
+    const solutions = solveLightsOut(r8.panel).map((s) => s.map(([r, c]) => 'ABCDE'[c] + (r + 1)).sort());
+    assert.ok(solutions.length > 1, 'flere løsninger – det er derfor «korteste» trengs');
+    const min = Math.min(...solutions.map((s) => s.length));
+    const shortest = solutions.filter((s) => s.length === min);
+    assert.equal(shortest.length, 1);
+    assert.equal(normalize(shortest[0].join(' '), 'set'), normalize(fasit.rom8.lysbrett, 'set'));
+  });
+});
+
+// ======================================================================
+describe('Rom 9 – Nissens hemmelige arkiv', () => {
+  test('lås 1: skytalen gir beskjeden bare med riktig antall kanter', () => {
+    const { skytaleKanter, skytaleKlartekst } = hemmeligheter.rom9;
+    const [min, max] = r9.skytaleRange;
+    assert.ok(skytaleKanter >= min && skytaleKanter <= max, 'riktig tykkelse finnes i verktøyet');
+    const readable = [];
+    for (let f = min; f <= max; f++) if (r9.wrapStrip(r9.skytaleStrip, f).join('') === skytaleKlartekst) readable.push(f);
+    assert.deepEqual(readable, [skytaleKanter]);
+    assert.ok(skytaleKlartekst.includes(fasit.rom9.skytale));
+  });
+
+  test('lås 2: klokkeslagene er Polybius-koden for ordet', () => {
+    const square = ['ABCDE', 'FGHIK', 'LMNOP', 'QRSTU', 'VWXYZ'];
+    assert.ok(r9.bellCode.every(([a, b]) => a >= 1 && a <= 5 && b >= 1 && b <= 5));
+    const word = r9.bellCode.map(([r, c]) => square[r - 1][c - 1]).join('');
+    assert.equal(word, fasit.rom9.klokkene);
+  });
+
+  test('lås 3: bokstavsudokuen har én løsning, og seglene staver ordet', () => {
+    const { grid, symbols, boxRows, boxCols, sealed } = r9.letterSudoku;
+    const solutions = solveSudoku(grid, symbols, boxRows, boxCols);
+    assert.equal(solutions.length, 1);
+    for (const [r, c] of sealed) assert.equal(grid[r][c], '.', 'seglruter skal være tomme');
+    assert.equal(sealed.map(([r, c]) => solutions[0][r][c]).join(''), fasit.rom9.sudoku);
+  });
+
+  test('lås 4: bokchifferet peker ut ordet i dagboka', () => {
+    const words = r9.diary.map((l) => l.match(/[A-Za-zÆØÅæøå]+/g));
+    const word = r9.diaryCode
+      .map((code) => {
+        const [l, w, c] = code.split('-').map(Number);
+        const target = words[l - 1]?.[w - 1];
+        assert.ok(target, `${code} peker utenfor dagboka`);
+        return [...target.toUpperCase()][c - 1];
+      })
+      .join('');
+    assert.equal(word, fasit.rom9.dagboka);
   });
 });

@@ -1,0 +1,193 @@
+/* Rom 7 – is-tema */
+
+body.theme-ice::before {
+  content: '';
+  position: fixed;
+  inset: auto 0 0;
+  height: 220px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(170deg, transparent 40%, #ffffff0d 41%), linear-gradient(195deg, transparent 55%, #ffffff12 56%);
+}
+
+.hikers {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.banks {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+.bank {
+  background: #ffffff0a;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+  min-height: 120px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+}
+.bank h4 {
+  width: 100%;
+  margin: 0 0 2px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.span {
+  align-self: center;
+  color: var(--accent);
+  writing-mode: vertical-rl;
+}
+.hiker {
+  font: inherit;
+  font-size: 0.9rem;
+  background: #0006;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.hiker small {
+  color: var(--muted);
+}
+.hiker.sel {
+  background: var(--accent);
+  color: #062030;
+  border-color: var(--accent);
+}
+.hiker.sel small {
+  color: #062030;
+}
+.hiker:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.lantern {
+  font-size: 1.4rem;
+}
+.log {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.jugs {
+  display: flex;
+  gap: 14px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.jug {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 8px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.jug.sel {
+  border-color: var(--accent-2);
+}
+.jug small {
+  color: var(--muted);
+}
+.vessel {
+  position: relative;
+  display: block;
+  width: 64px;
+  border: 3px solid #cfe9f7;
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+}
+.vessel .fill {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--f);
+  background: linear-gradient(180deg, #d8434f, #8c1a2a);
+  transition: height 0.3s;
+}
+
+.pile-view {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  word-break: break-all;
+  min-height: 2em;
+}
+.status-line.good {
+  color: var(--ok);
+}
+.status-line.bad {
+  color: var(--bad);
+}
+.nim-sim select {
+  font: inherit;
+  background: #0008;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px;
+  margin-left: 6px;
+}
+.nim-sim label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.crypt {
+  display: inline-block;
+  margin: 16px 0;
+  padding: 16px 22px;
+  background: #e9f6ff;
+  color: #0c2a3e;
+  border-radius: 8px;
+  font: 700 clamp(1.4rem, 6vw, 2rem) var(--mono);
+  box-shadow: 0 10px 26px #0008;
+}
+.crow {
+  display: flex;
+}
+.crow span {
+  width: 1.2em;
+  text-align: center;
+}
+.crow .op {
+  width: 1em;
+}
+.cline {
+  border-top: 3px solid #0c2a3e;
+  margin: 4px 0;
+}
+.crypt-scratch {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 8px;
+  font-family: var(--mono);
+}
+.crypt-scratch input {
+  width: 36px;
+  font: 600 1rem var(--mono);
+  text-align: center;
+  background: #0006;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px;
+}
