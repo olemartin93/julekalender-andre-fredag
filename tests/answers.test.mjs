@@ -5,12 +5,10 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hashAnswer, normalize } from '../site/js/crypto.js';
-import { room as rom1 } from '../site/rom1/data.js';
-import { room as rom2 } from '../site/rom2/data.js';
-import { room as rom3 } from '../site/rom3/data.js';
+import { rooms } from '../site/js/gm.js';
 import { fasit } from './fasit.mjs';
 
-const rooms = [rom1, rom2, rom3];
+const [rom1, rom2, rom3, rom4, rom5, rom6, rom7, rom8] = rooms;
 const SITE = fileURLToPath(new URL('../site/', import.meta.url));
 
 for (const room of rooms) {
@@ -22,8 +20,14 @@ for (const room of rooms) {
   }
 }
 
-test('alle låser har fasit, unike id-er og minst to hint', () => {
+test('alle rom er med, og alle låser har fasit, unike id-er og minst to hint', () => {
+  assert.deepEqual(
+    rooms.map((r) => r.id),
+    Object.keys(fasit),
+    'spillmester-menyen (js/gm.js) og fasiten må ha de samme rommene',
+  );
   for (const room of rooms) {
+    assert.equal(room.path, `${room.id}/`);
     const ids = room.locks.map((l) => l.id);
     assert.equal(new Set(ids).size, ids.length, `dupliserte låse-id-er i ${room.id}`);
     assert.deepEqual(Object.keys(fasit[room.id]).sort(), [...ids].sort());
@@ -64,6 +68,32 @@ test('feil svar og svar fra feil lås avvises', async () => {
   for (const near of ['61', '63', '67']) assert.notEqual(await hashAnswer('rom2', 'rute', near), rute.hash);
   const slede = rom2.locks.find((l) => l.id === 'slede');
   assert.notEqual(await hashAnswer('rom2', 'slede', '136'), slede.hash);
+  // Fellene i de nye rommene
+  const traps = [
+    [rom4, 'oppskrift', ['66']], // regnet fra venstre mot høyre
+    [rom6, 'kodelas', ['1413', '3142']],
+    [rom7, 'broen', ['37']], // den raskeste følger alle
+    [rom7, 'glogg', ['10']], // startet med 3-literen
+    [rom5, 'sortering', ['ISBJØNN', 'ISBJRRN']], // grensetilfellene 500 g / 10 år / 5000
+  ];
+  for (const [room, lockId, wrong] of traps) {
+    const lock = room.locks.find((l) => l.id === lockId);
+    for (const w of wrong) assert.notEqual(await hashAnswer(room.id, lockId, w, lock.mode), lock.hash, `${lockId}: ${w}`);
+  }
+});
+
+test('mengde-svar i de nye rommene tåler rekkefølge og skilletegn', async () => {
+  const cases = [
+    [rom5, 'postruten', ['Brannstasjonen og Kirka', 'kirka, brannstasjonen']],
+    [rom7, 'nim', ['30 28 23 21', '21,23,28,30', '21 og 23 og 28 og 30']],
+    [rom8, 'lysbrett', ['E4 D5 D2 C3 B5 B1 A3', 'a3, b1, b5, c3, d2, d5, e4']],
+  ];
+  for (const [room, lockId, variants] of cases) {
+    const lock = room.locks.find((l) => l.id === lockId);
+    for (const v of variants) assert.equal(await hashAnswer(room.id, lockId, v, lock.mode), lock.hash, v);
+  }
+  const nim = rom7.locks.find((l) => l.id === 'nim');
+  assert.notEqual(await hashAnswer('rom7', 'nim', '21 23 28', 'set'), nim.hash, 'alle fire må med');
 });
 
 test('normalize', () => {
@@ -80,7 +110,11 @@ async function* walk(dir) {
 }
 
 test('ingen fasitsvar ligger i klartekst på nettsiden', async () => {
-  const forbidden = [/\bMANDELGAVE\b/i, /\bPOLARLYS\b/i, /\bLKBSTD\b/i, /\bMAGNET\b/i, /\bKALENDER\b/i, /\bPEPPERKAKE\b/i];
+  const forbidden = [
+    /\bMANDELGAVE\b/i, /\bPOLARLYS\b/i, /\bLKBSTD\b/i, /\bMAGNET\b/i, /\bKALENDER\b/i, /\bPEPPERKAKE\b/i,
+    /\bMOIP\b/i, /\bLUSEKOFT/i, /\bISBJØRN/i, /\bSUKKERSPINN/i, /\bILSNHJ\b/i, /\b17440\b/, /\bGLITTER\b/i,
+    /\bBLINK\b/, /\b10110\b/, /\bBLEKKSPRUT/i, /\bFYRVERKERI/i, /\bENGLER\b/i, /\bSNØKRYSTALL/i,
+  ];
   for await (const file of walk(SITE)) {
     const src = await readFile(file, 'utf8');
     for (const re of forbidden) assert.doesNotMatch(src, re, `${file} avslører ${re}`);

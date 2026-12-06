@@ -50,6 +50,71 @@ body.theme-noir {
   --accent-2: #d94a4a;
 }
 
+body.theme-bakery {
+  --bg: #170d09;
+  --bg2: #24130c;
+  --card: #2b1810;
+  --card-2: #361f15;
+  --line: #5a3826;
+  --text: #fbeee4;
+  --muted: #d0b3a0;
+  --accent: #f29c50;
+  --accent-2: #ff9ebb;
+}
+body.theme-post {
+  --bg: #0d1022;
+  --bg2: #151a36;
+  --card: #1a1f3f;
+  --card-2: #22284f;
+  --line: #36407a;
+  --accent: #ff5a5f;
+  --accent-2: #ffd166;
+}
+body.theme-market {
+  --bg: #08160f;
+  --bg2: #0e2418;
+  --card: #10291c;
+  --card-2: #163525;
+  --line: #2b5a3f;
+  --text: #eef7ef;
+  --muted: #a7c9b2;
+  --accent: #ffcc4d;
+  --accent-2: #ff7b7b;
+}
+body.theme-ice {
+  --bg: #06131c;
+  --bg2: #0b2130;
+  --card: #0e2738;
+  --card-2: #133247;
+  --line: #2a5674;
+  --text: #ecf8ff;
+  --muted: #9cc3d8;
+  --accent: #7fdcff;
+  --accent-2: #ffe27a;
+}
+body.theme-factory {
+  --bg: #0e0a1a;
+  --bg2: #171029;
+  --card: #1b1430;
+  --card-2: #241a3f;
+  --line: #43336e;
+  --text: #f1ecff;
+  --muted: #b3a6d6;
+  --accent: #ffd23f;
+  --accent-2: #ff6bd6;
+}
+body.theme-archive {
+  --bg: #15120c;
+  --bg2: #201b12;
+  --card: #262015;
+  --card-2: #30281a;
+  --line: #57492f;
+  --text: #f3ead6;
+  --muted: #c2b394;
+  --accent: #d9b45b;
+  --accent-2: #e0794f;
+}
+
 *,
 *::before,
 *::after {
@@ -478,6 +543,96 @@ body.theme-terminal .room-head h1 {
   color: var(--text);
   font-size: 1.1rem;
   margin: 0 0 6px;
+}
+
+/* ---------- Felles byggeklosser for gåtene ---------- */
+.muted {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+ol.clues {
+  padding-left: 24px;
+}
+ol.clues li {
+  margin: 3px 0;
+}
+.card-note {
+  background: #0005;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.tool {
+  background: #0004;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+.tool > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.tool[open] > summary {
+  margin-bottom: 10px;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.status-line {
+  font-family: var(--mono);
+  margin: 8px 0;
+}
+.status-line .good {
+  color: var(--ok);
+}
+.status-line .bad {
+  color: var(--bad);
+}
+.scratch {
+  border-collapse: collapse;
+  font-size: 14px;
+  width: 100%;
+}
+.scratch th,
+.scratch td {
+  border: 1px solid var(--line);
+  padding: 5px;
+  text-align: center;
+}
+.scratch select {
+  width: 100%;
+  background: #0008;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  padding: 3px;
+}
+
+/* ---------- Forside: grupper ---------- */
+.room-group {
+  margin-top: 36px;
+}
+.room-group > h2 {
+  font-size: 1.15rem;
+  margin: 0 0 4px;
+}
+.room-group > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.room-group .rooms {
+  margin-top: 16px;
 }
 
 /* ---------- Spillmester ---------- */

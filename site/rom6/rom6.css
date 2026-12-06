@@ -1,0 +1,111 @@
+/* Rom 6 – julemarked-tema */
+
+.wordgrid {
+  display: inline-grid;
+  gap: 3px;
+  margin: 14px 0;
+  padding: 10px;
+  background: #fff7e0;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px #0008;
+}
+.wrow {
+  display: flex;
+  gap: 3px;
+}
+.wordgrid .cell {
+  width: clamp(26px, 7.4vw, 40px);
+  height: clamp(26px, 7.4vw, 40px);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #1d3b2a;
+  font: 700 clamp(0.95rem, 4vw, 1.25rem) var(--mono);
+  cursor: pointer;
+  padding: 0;
+}
+.wordgrid .cell:hover {
+  background: #0001;
+}
+.wordgrid .cell.struck {
+  background: #ffcc4d99;
+  color: #1d3b2a77;
+  text-decoration: line-through;
+}
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  list-style: none;
+  padding: 0;
+  font-family: var(--mono);
+}
+.words input {
+  accent-color: var(--accent);
+}
+
+.sudoku {
+  display: grid;
+  grid-template-columns: repeat(4, 56px);
+  grid-auto-rows: 56px;
+  margin: 16px 0;
+  border: 3px solid var(--accent);
+  border-radius: 6px;
+  width: max-content;
+  background: #0006;
+}
+.sudoku .sq {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  font: 700 1.5rem var(--mono);
+}
+.sudoku .sq.br {
+  border-right: 3px solid var(--accent);
+}
+.sudoku .sq.bb {
+  border-bottom: 3px solid var(--accent);
+}
+.sudoku .sq.given {
+  color: var(--accent);
+}
+.sudoku .sq.star {
+  background: color-mix(in srgb, var(--accent-2) 16%, transparent);
+}
+.sudoku .sq.star::after {
+  content: '★';
+  position: absolute;
+  top: 0;
+  right: 3px;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  color: var(--accent-2);
+  pointer-events: none;
+}
+.sudoku input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+}
+.sudoku input:focus {
+  outline: 2px solid var(--accent-2);
+  outline-offset: -3px;
+}
+
+.kids {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.kids span {
+  background: #0005;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+}

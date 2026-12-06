@@ -4,9 +4,15 @@
 import { room as rom1 } from '../rom1/data.js';
 import { room as rom2 } from '../rom2/data.js';
 import { room as rom3 } from '../rom3/data.js';
+import { room as rom4 } from '../rom4/data.js';
+import { room as rom5 } from '../rom5/data.js';
+import { room as rom6 } from '../rom6/data.js';
+import { room as rom7 } from '../rom7/data.js';
+import { room as rom8 } from '../rom8/data.js';
+import { room as rom9 } from '../rom9/data.js';
 import { emptyProgress, loadProgress, resetProgress, saveProgress } from './storage.js';
 
-export const rooms = [rom1, rom2, rom3];
+export const rooms = [rom1, rom2, rom3, rom4, rom5, rom6, rom7, rom8, rom9];
 const SECRET = 'hohoho';
 const base = new URL('../', import.meta.url);
 

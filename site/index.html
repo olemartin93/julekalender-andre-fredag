@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Julegåten</title>
-    <meta name="description" content="Digitale escaperooms for team – tre julegåter som krever hjernekraft." />
+    <meta name="description" content="Digitale escaperooms for team – ni julegåter som krever hjernekraft." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,31 +17,78 @@
       <header class="hero">
         <h1>Julegåten</h1>
         <p>
-          Tre digitale escaperooms for team på 3–5 personer. Hvert rom består av flere låser som må
+          Ni digitale escaperooms for team på 3–5 personer. Hvert rom består av flere låser som må
           åpnes i rekkefølge. Dere trenger logikk, samarbeid – og kanskje nettleserens utviklerverktøy.
         </p>
       </header>
 
-      <nav class="rooms" aria-label="Rom">
-        <a class="room-card" href="rom1/" data-room="rom1">
-          <span class="icon">💻</span>
-          <h2>Grinchens bakdør</h2>
-          <p>Grinchen har hacket nissens gaveserver. Kildekode, konsoll, chiffer og logikk.</p>
-          <span class="meta">5 låser · ⭐⭐⭐ · laptop anbefalt</span>
-        </a>
-        <a class="room-card" href="rom2/" data-room="rom2">
-          <span class="icon">🦌</span>
-          <h2>Reinsdyr-logistikk</h2>
-          <p>Sledesentralen har krasjet. Morse, ruteplanlegging, gavelogikk og en overlastet slede.</p>
-          <span class="meta">4 låser · ⭐⭐⭐</span>
-        </a>
-        <a class="room-card" href="rom3/" data-room="rom3">
-          <span class="icon">🕵️</span>
-          <h2>Mysteriet på verkstedet</h2>
-          <p>Hvem saboterte pakkebåndet? Vitneavhør, en «ødelagt» dørlogg og en kodet lapp.</p>
-          <span class="meta">3 låser · ⭐⭐⭐ · laptop anbefalt</span>
-        </a>
-      </nav>
+      <section class="room-group" aria-labelledby="lette">
+        <h2 id="lette">🌟 Lettere rom</h2>
+        <p>Perfekt som oppvarming eller for lag som er nye på escaperooms. Ingen utviklerverktøy – bare logikk.</p>
+        <nav class="rooms" aria-label="Lettere rom">
+          <a class="room-card" href="rom4/" data-room="rom4">
+            <span class="icon">🍪</span>
+            <h2>Pepperkakebakeriet</h2>
+            <p>Lærlingen har låst hele bakeriet. Kodelås, en kryptert oppskrift og en by av pepperkakehus.</p>
+            <span class="meta">3 låser · ⭐ · fungerer fint på mobil</span>
+          </a>
+          <a class="room-card" href="rom6/" data-room="rom6">
+            <span class="icon">🎠</span>
+            <h2>Julemarkedet</h2>
+            <p>Karusellen står stille og kassa er låst. Ordsøk, mini-sudoku og en krangel i køen.</p>
+            <span class="meta">3 låser · ⭐ · fungerer fint på mobil</span>
+          </a>
+          <a class="room-card" href="rom5/" data-room="rom5">
+            <span class="icon">📮</span>
+            <h2>Nissens postkontor</h2>
+            <p>Brevene har havnet i kaos. Et lurt ønskebrev, en sorteringsmaskin og en postrute uten omveier.</p>
+            <span class="meta">3 låser · ⭐⭐</span>
+          </a>
+        </nav>
+      </section>
+
+      <section class="room-group" aria-labelledby="vanskelige">
+        <h2 id="vanskelige">🔥 Utfordrende rom</h2>
+        <p>For lag som vil bryne seg. Regn med 35–60 minutter per rom.</p>
+        <nav class="rooms" aria-label="Utfordrende rom">
+          <a class="room-card" href="rom1/" data-room="rom1">
+            <span class="icon">💻</span>
+            <h2>Grinchens bakdør</h2>
+            <p>Grinchen har hacket nissens gaveserver. Kildekode, konsoll, chiffer og logikk.</p>
+            <span class="meta">5 låser · ⭐⭐⭐ · laptop anbefalt</span>
+          </a>
+          <a class="room-card" href="rom2/" data-room="rom2">
+            <span class="icon">🦌</span>
+            <h2>Reinsdyr-logistikk</h2>
+            <p>Sledesentralen har krasjet. Morse, ruteplanlegging, gavelogikk og en overlastet slede.</p>
+            <span class="meta">4 låser · ⭐⭐⭐</span>
+          </a>
+          <a class="room-card" href="rom3/" data-room="rom3">
+            <span class="icon">🕵️</span>
+            <h2>Mysteriet på verkstedet</h2>
+            <p>Hvem saboterte pakkebåndet? Vitneavhør, en «ødelagt» dørlogg og en kodet lapp.</p>
+            <span class="meta">3 låser · ⭐⭐⭐ · laptop anbefalt</span>
+          </a>
+          <a class="room-card" href="rom7/" data-room="rom7">
+            <span class="icon">🏔️</span>
+            <h2>Ekspedisjonen</h2>
+            <p>Hent stjerna tilbake fra Grinchfjellet. En snøbro i mørket, gløgg som skal deles og et spill mot Grinchen.</p>
+            <span class="meta">4 låser · ⭐⭐⭐</span>
+          </a>
+          <a class="room-card" href="rom8/" data-room="rom8">
+            <span class="icon">💡</span>
+            <h2>Lysfabrikken</h2>
+            <p>Julelysfabrikken er i nødmodus. Binære lysslynger, logiske porter, pikselgåte og et lumskt kontrollpanel.</p>
+            <span class="meta">4 låser · ⭐⭐⭐ · laptop anbefalt</span>
+          </a>
+          <a class="room-card" href="rom9/" data-room="rom9">
+            <span class="icon">📜</span>
+            <h2>Nissens hemmelige arkiv</h2>
+            <p>Arkivaren er pensjonert og nøklene borte. Gamle chiffer, klokkesignaler, en bokstavsudoku og nissens dagbok.</p>
+            <span class="meta">4 låser · ⭐⭐⭐</span>
+          </a>
+        </nav>
+      </section>
 
       <section class="rules">
         <h2>Regler</h2>

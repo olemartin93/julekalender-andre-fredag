@@ -1,12 +1,11 @@
-// Ende-til-ende: spiller gjennom alle tre rommene i en ekte nettleser.
+// Ende-til-ende: spiller gjennom alle rommene i en ekte nettleser.
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { startServer } from '../scripts/serve.mjs';
-import { room as rom1 } from '../site/rom1/data.js';
-import { room as rom2 } from '../site/rom2/data.js';
-import { room as rom3 } from '../site/rom3/data.js';
+import { rooms } from '../site/js/gm.js';
 import { fasit, hemmeligheter } from './fasit.mjs';
+import { losingPositions } from './lib/solvers.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require('playwright');
@@ -51,15 +50,16 @@ async function playRoom(room) {
 }
 
 describe('gjennomspilling', () => {
-  test('forsiden viser tre rom', async () => {
+  test('forsiden viser alle rommene', async () => {
     const { page, context, errors } = await newPage();
     await page.goto(base);
-    assert.equal(await page.locator('.room-card').count(), 3);
+    assert.equal(await page.locator('.room-card').count(), rooms.length);
+    for (const r of rooms) assert.equal(await page.locator(`.room-card[data-room="${r.id}"]`).count(), 1, r.id);
     assert.deepEqual(errors, []);
     await context.close();
   });
 
-  for (const room of [rom1, rom2, rom3]) {
+  for (const room of rooms) {
     test(`${room.title}: fasiten løser hele rommet`, async () => {
       const { context } = await playRoom(room);
       await context.close();
@@ -189,6 +189,132 @@ describe('gåtespesifikt', () => {
   });
 });
 
+/** Åpner et rom direkte på en gitt lås via spillmester-menyen. */
+async function openAt(roomId, solved) {
+  const ctx = await newPage();
+  await ctx.page.goto(new URL(`${roomId}/#spillmester`, base).href);
+  await ctx.page.locator(`.gm-overlay [data-room="${roomId}"][data-solved="${solved}"]`).click();
+  await ctx.page.locator('.lock.current').waitFor();
+  return ctx;
+}
+
+describe('gåtespesifikt – nye rom', () => {
+  test('rom 5: postruten kan gås, og bare en Euler-sti fullfører', async () => {
+    const { page, context, errors } = await openAt('rom5', 2);
+    const route = ['Kirka', 'Skolen', 'Bakeriet', 'Postkontoret', 'Kirka', 'Biblioteket', 'Postkontoret',
+      'Butikken', 'Brannstasjonen', 'Rådhuset', 'Postkontoret', 'Brannstasjonen'];
+    // Ugyldig trekk blir avvist
+    await page.locator('[data-place="Postkontoret"]').click();
+    await page.locator('[data-place="Skolen"]').click();
+    assert.match(await page.locator('[data-route-status]').innerText(), /ingen gate/);
+    await page.locator('[data-route-reset]').click();
+    for (const place of route) await page.locator(`[data-place="${place}"]`).click();
+    assert.match(await page.locator('[data-route-status]').innerText(), /Alle gatene er gått/);
+    assert.equal(await page.locator('.street.used').count(), 11);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  test('rom 6: ordsøket og sudokuen kan fylles ut', async () => {
+    const { page, context } = await openAt('rom6', 0);
+    const cell = page.locator('.wordgrid .cell').first();
+    await cell.click();
+    assert.equal(await cell.getAttribute('aria-pressed'), 'true');
+    await context.close();
+    const s = await openAt('rom6', 1);
+    const input = s.page.locator('.sudoku input').first();
+    await input.fill('7');
+    assert.equal(await input.inputValue(), '', 'bare 1–4 er lov');
+    await input.fill('3');
+    assert.equal(await input.inputValue(), '3');
+    await s.context.close();
+  });
+
+  test('rom 7: brosimulatoren regner tid riktig', async () => {
+    const { page, context, errors } = await openAt('rom7', 0);
+    const cross = async (...names) => {
+      for (const n of names) await page.locator('.hiker', { hasText: n }).click();
+      await page.locator('[data-go]').click();
+    };
+    await cross('Pil', 'Fia');
+    await cross('Pil');
+    await cross('Gubben', 'Bestefar');
+    await cross('Fia');
+    await cross('Pil', 'Bamse');
+    await cross('Pil');
+    await cross('Pil', 'Fia');
+    const status = await page.locator('.bridge-sim .status-line').innerText();
+    assert.match(status, new RegExp(`${fasit.rom7.broen} min`));
+    assert.match(status, /alle er over/);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  test('rom 7: kannesimulatoren deler gløggen', async () => {
+    const { page, context } = await openAt('rom7', 1);
+    const pour = async (a, b) => {
+      await page.locator(`.jug[data-j="${a}"]`).click();
+      await page.locator(`.jug[data-j="${b}"]`).click();
+    };
+    // 10/7/3 → 5/5/0 på ni trekk
+    for (const [a, b] of [[0, 1], [1, 2], [2, 0], [1, 2], [2, 0], [1, 2], [0, 1], [1, 2], [2, 0]]) await pour(a, b);
+    const status = await page.locator('.jug-sim .status-line').innerText();
+    assert.match(status, new RegExp(`Helletrekk: ${fasit.rom7.glogg}`));
+    assert.match(status, /delt likt/);
+    await context.close();
+  });
+
+  test('rom 7: dere kan slå Grinchen med riktig startantall', async () => {
+    const { page, context } = await openAt('rom7', 2);
+    const moves = [1, 3, 4];
+    const losing = new Set(losingPositions(40, moves));
+    await page.locator('.nim-sim').locator('..').locator('summary').click();
+    await page.locator('[data-n]').selectOption('21');
+    await page.locator('[data-start]').click();
+    for (let turn = 0; turn < 20; turn++) {
+      const left = Number(await page.locator('.nim-sim .status-line b').innerText());
+      if (left === 0) break;
+      const m = moves.find((x) => x <= left && losing.has(left - x));
+      assert.ok(m, `ingen vinnende trekk fra ${left}`);
+      await page.locator(`[data-take="${m}"]`).click();
+    }
+    await page.locator('.nim-sim', { hasText: 'dere vant' }).waitFor();
+    await context.close();
+  });
+
+  test('rom 8: kontrollpanelet slukkes med den korteste løsningen', async () => {
+    const { page, context, errors } = await openAt('rom8', 3);
+    for (const key of fasit.rom8.lysbrett.split(' ')) {
+      await page.locator(`.bulb[aria-label^="${key}"]`).click();
+    }
+    assert.match(await page.locator('.panel-sim .status-line').innerText(), /alle lampene er slukket/);
+    assert.equal(await page.locator('.bulb.on').count(), 0);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  test('rom 8: nonogram-rutene veksler mellom lys, mørk og tom', async () => {
+    const { page, context } = await openAt('rom8', 2);
+    const cell = page.locator('.ng-cell').first();
+    await cell.click();
+    assert.equal(await cell.getAttribute('data-s'), '1');
+    await cell.click();
+    assert.equal(await cell.getAttribute('data-s'), '2');
+    await cell.click();
+    assert.equal(await cell.getAttribute('data-s'), '0');
+    await context.close();
+  });
+
+  test('rom 9: skytale-verktøyet vikler remsa', async () => {
+    const { page, context } = await openAt('rom9', 0);
+    await page.locator('details.tool summary').click();
+    await page.locator('[data-faces]').fill(String(hemmeligheter.rom9.skytaleKanter));
+    const text = (await page.locator('[data-wrapped]').innerText()).replace(/\s/g, '');
+    assert.equal(text, hemmeligheter.rom9.skytaleKlartekst);
+    await context.close();
+  });
+});
+
 describe('spillmester-meny', () => {
   test('åpnes ved å skrive «hohoho» og hopper til valgt oppgave', async () => {
     const { page, context } = await newPage();
@@ -224,7 +350,7 @@ describe('spillmester-meny', () => {
 });
 
 describe('responsivt design', () => {
-  for (const path of ['', 'rom1/', 'rom2/', 'rom3/']) {
+  for (const path of ['', ...rooms.map((r) => r.path)]) {
     test(`ingen horisontal scrolling på mobil: /${path}`, async () => {
       const { page, context } = await newPage({ ...devices['iPhone 13'] });
       await page.goto(new URL(path, base).href);

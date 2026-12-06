@@ -45,6 +45,57 @@ og nullstille fremdrift. Nyttig hvis et lag sitter fast, eller for å teste.
 | 2 · Dørloggen | `23:14` | Loggen ligger i `rom3/data/dorlogg.json` (Nettverk-fanen). I Pakkesalen er Pepper alene 23:14–23:27 (13 min). Snø er også alene lenge nok (23:44–23:58), men snakker sant. Kanel er bare alene 6 min. |
 | 3 · Lappen i skapet | `MAGNET` | «TIL GRINCHEN. JOBBEN ER GJORT. JEG BRUKTE EN MAGNET PAA SENSOREN SAA BAANDET STOPPET. HILSEN PEPPER» |
 
+## Rom 4 – Pepperkakebakeriet (⭐, ≈ 15–25 min)
+
+| Lås | Svar | Løsning |
+| --- | --- | --- |
+| 1 · Kakeboksen | `714` | Er 6 med, må den stå i midten (670 og 146), og da gir 793 at 3 står sist – men da går ikke 854 opp. Altså er 1 og 4 med (146). 854 ⇒ 4 står sist. 1 kan ikke stå først (146) ⇒ midten. 793 ⇒ 7 først. |
+| 2 · Oppskriften | `51` | 🍪 = 8, 🧁 = 6, 🍬 = 3. 3 + 8 × 6 = 3 + 48 = **51**. Felle: regne fra venstre mot høyre gir (3 + 8) × 6 = 66. |
+| 3 · Pepperkakebyen | `MOIP` | Hus 1: Mari, rosa, kokos · Hus 2: Ola, hvit, sølvkuler · Hus 3: Ingrid, gul, smarties · Hus 4: Petter, grønn, mandler. |
+
+## Rom 5 – Nissens postkontor (⭐⭐, ≈ 20–30 min)
+
+| Lås | Svar | Løsning |
+| --- | --- | --- |
+| 1 · Brevet fra Sunniva | `LUSEKOFTE` | Forbokstavene i hver linje (akrostikon). «Noe varmt og strikket» er bare et hint. |
+| 2 · Sorteringsmaskinen | `ISBJØRN` | Sara → I, Jonas → S, Leah → B, Oskar → J, Ella → Ø, Henrik → R, Mia → N. Feller: Henrik veier nøyaktig 500 g (ikke *over*), Mia er nøyaktig 10 år og har postnr. 5000, Ella har nøyaktig fire bokstaver. |
+| 3 · Postruten | `Kirka og Brannstasjonen` (rekkefølge spiller ingen rolle) | Bare Kirka og Brannstasjonen har et oddetall gater (3). Postkontoret har 6. F.eks.: Kirka → Skolen → Bakeriet → Postkontoret → Kirka → Biblioteket → Postkontoret → Butikken → Brannstasjonen → Rådhuset → Postkontoret → Brannstasjonen. |
+
+## Rom 6 – Julemarkedet (⭐, ≈ 15–25 min)
+
+| Lås | Svar | Løsning |
+| --- | --- | --- |
+| 1 · Plakaten | `SUKKERSPINN` | De 11 ordene står bortover, nedover, på skrå og baklengs. Bokstavene som blir til overs, lest linje for linje. |
+| 2 · Pengekassa | `3141` | Løsning: 3142 / 4231 / 1423 / 2314. Stjernerutene: rad 1 kol 1 = 3, rad 2 kol 4 = 1, rad 3 kol 2 = 4, rad 4 kol 3 = 1. |
+| 3 · Køen | `ILSNHJ` | Ida, Live, Sofie, Noah, Henrik, Jakob. Noah kan bare stå på plass 2–4. Med to barn mellom Ida og Noah må Ida stå først og Noah fjerde (de andre plasseringene gir ikke plass til Henrik og Jakob bak, eller setter Jakob ved siden av Ida). |
+
+## Rom 7 – Ekspedisjonen (⭐⭐⭐, ≈ 40–55 min)
+
+| Lås | Svar | Løsning |
+| --- | --- | --- |
+| 1 · Snøbroen | `30` | Pil + Fia over (2), Pil tilbake (1), Gubben + Bestefar over (15), Fia tilbake (2), Pil + Bamse over (7), Pil tilbake (1), Pil + Fia over (2). Felle: Pil følger alle én og én gir 37. |
+| 2 · Gløggen | `9` | (10,0,0) → (3,7,0) → (3,4,3) → (6,4,0) → (6,1,3) → (9,1,0) → (9,0,1) → (2,7,1) → (2,5,3) → (5,5,0). Å starte med 3-literen tar 10 trekk. |
+| 3 · Polkagrisspillet | `21, 23, 28, 30` (rekkefølge spiller ingen rolle) | Med trekk 1, 3 eller 4 er tapsposisjonene for den som skal trekke de tallene som gir rest 0 eller 2 ved deling på 7. Siden Grinchen begynner, skal haugen være en tapsposisjon for ham. |
+| 4 · Døra på toppen | `17440` | GAVE = 8720 ⇒ 8720 + 8720 = 17440 (G = 8, A = 7, V = 2, E = 0, P = 1, K = 4). |
+
+## Rom 8 – Lysfabrikken (⭐⭐⭐, ≈ 40–55 min)
+
+| Lås | Svar | Løsning |
+| --- | --- | --- |
+| 1 · Testslyngen | `GLITTER` | Femsifrede binærtall: 00111 = 7 = G, 01100 = 12 = L, 01001 = 9 = I, 10100 = 20 = T, T, 00101 = 5 = E, 10010 = 18 = R. |
+| 2 · Kretskortet | `10110` | ⭐3 krever U = 1 ⇒ B = 0 og E = 0. ⭐4 krever da A = 1 og C = 1. ⭐2 krever D = 1. Sjekk: P = 1, R = 1, S = 1. |
+| 3 · Pikselpynten | `BLINK` | Nonogrammet viser B L I N K i 3 × 5-piksler, adskilt av mørke kolonner. |
+| 4 · Kontrollpanelet | `A3 B1 B5 C3 D2 D5 E4` (rekkefølge spiller ingen rolle) | Panelet har fire løsninger (7, 11, 13 og 17 trykk). Bare den med 7 trykk godtas. |
+
+## Rom 9 – Nissens hemmelige arkiv (⭐⭐⭐, ≈ 40–55 min)
+
+| Lås | Svar | Løsning |
+| --- | --- | --- |
+| 1 · Lærremsa | `BLEKKSPRUT` | Skytale med 5 kanter: KODEORD / ETTILAR / KIVETER / BLEKKSP / RUTHOHO ⇒ «KODEORDET TIL ARKIVET ER BLEKKSPRUT (HOHO)». |
+| 2 · Klokketårnet | `FYRVERKERI` | Polybius-kvadrat (rad, kolonne): 2-1 F, 5-4 Y, 4-2 R, 5-1 V, 1-5 E, 4-2 R, 2-5 K, 1-5 E, 4-2 R, 2-4 I. |
+| 3 · Bokstavsudokuen | `ENGLER` | Løsning: RALENG / EGNLAR / NREAGL / GLAREN / ANRGLE / LEGNRA. Seglene: E, N, G, L, E, R. |
+| 4 · Nissens dagbok | `SNØKRYSTALL` | Linje-ord-bokstav, f.eks. 1-3-3 = nis**s**everkstedet, 4-1-6 = slede**n**, 1-6-3 = sn**ø**dd … |
+
 ---
 
 ## Endre svar eller lage nye gåter
