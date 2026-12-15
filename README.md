@@ -83,6 +83,8 @@ npm test                             # enhetstester + ende-til-ende
 
 1. Gå til **Settings → Pages** i repoet og velg **Source: GitHub Actions**.
 2. Push til `main`. Workflowen `.github/workflows/pages.yml` kjører testene og publiserer kun `site/`-mappen.
+   Før publisering legger `scripts/stamp.mjs` på `?v=<commit>` på alle skript og stilark, så nettlesere
+   ikke blander ny og gammel kode fra cachen rett etter en publisering.
 
 > Tips: Siden fasiten ligger i `tests/fasit.mjs`, bør repoet være **privat** hvis deltakerne kan finne
 > det. (Pages fra private repoer krever GitHub Pro/Team.) Alternativt kan du flytte fasiten ut av repoet.
@@ -115,6 +117,6 @@ site/                 ← publiseres
   romX/index.html     rommet
   romX/data.js        gåtedata + hasher (ingen DOM – testbart)
   romX/rom.js         visning og interaksjon
-scripts/              hash.mjs, serve.mjs
+scripts/              hash.mjs, serve.mjs, stamp.mjs
 tests/                fasit, løsere og tester
 ```
