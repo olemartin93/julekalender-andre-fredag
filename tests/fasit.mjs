@@ -54,6 +54,38 @@ export const fasit = {
     sudoku: 'ENGLER',
     dagboka: 'SNØKRYSTALL',
   },
+  rom10: {
+    julekort: 'KRUMKAKE',
+    pakkelapp: 'KANELSTANG',
+    gaate: 'SNØFNUGG',
+  },
+  rom11: {
+    lenke: 'GAVEKORT',
+    nissen: 'MEJKB',
+    bordkort: 'PINNEKJØTT',
+  },
+  rom12: {
+    vedlegg: 'SKIBRILLER',
+    gzip: 'KAKAOMELK',
+    xor: 'TROLLSKOG',
+  },
+  rom13: {
+    robot: 'TOMTE',
+    strekkode: '2 5 7',
+    logg: 'PALLELØFTER',
+  },
+  rom14: {
+    jwt: 'PEPPERMYNTE',
+    lok: 'HONNINGKAKE',
+    affin: 'KLEMENTIN',
+    hash: 'lutefisk13',
+  },
+  rom15: {
+    privat: '821',
+    bokstaver: 'SLEDETUR',
+    kuberot: 'MARSIPANGRIS',
+    fermat: 'JULESTJERNE',
+  },
 };
 
 // Hemmelige "mellomsvar" som ikke skrives inn som svar, men som testene
@@ -73,5 +105,21 @@ export const hemmeligheter = {
   rom9: {
     skytaleKlartekst: 'KODEORDETTILARKIVETERBLEKKSPRUTHOHO',
     skytaleKanter: 5,
+  },
+  rom11: {
+    gaverekke: 'Anne → Mats → Eva → Jonas → Kari → Bjørn → Anne',
+  },
+  rom12: {
+    xorNokkel: 24,
+  },
+  rom14: {
+    affinA: 7,
+    affinB: 11,
+  },
+  rom15: {
+    p2: 53,
+    q2: 61,
+    p4: '17780139361801668667',
+    q4: '17780139361802668703',
   },
 };

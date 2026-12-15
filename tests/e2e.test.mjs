@@ -35,7 +35,7 @@ async function solveLock(page, lockId, answer) {
   const current = page.locator(`.lock.current[data-lock="${lockId}"]`);
   await current.waitFor();
   await current.locator('input[name="svar"]').fill(answer);
-  await current.locator('button[type="submit"]').click();
+  await current.locator('form.answer button[type="submit"]').click();
   await page.locator(`details.lock.solved[data-lock="${lockId}"]`).waitFor({ timeout: 10_000 });
 }
 
@@ -312,6 +312,86 @@ describe('gåtespesifikt – nye rom', () => {
     const text = (await page.locator('[data-wrapped]').innerText()).replace(/\s/g, '');
     assert.equal(text, hemmeligheter.rom9.skytaleKlartekst);
     await context.close();
+  });
+});
+
+describe('gåtespesifikt – CyberChef- og kryptorom', () => {
+  test('rom 10: kopier-knappen legger koden på utklippstavla', async () => {
+    const { page, context, errors } = await openAt('rom10', 0);
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base });
+    const box = page.locator('.lock.current .codebox').first();
+    await box.locator('[data-copy]').click();
+    await page.locator('.lock.current [data-copy]', { hasText: 'Kopiert' }).waitFor();
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(copied, await box.locator('pre').innerText());
+    assert.match(copied, /^[A-Za-z0-9+/]+=*$/);
+    assert.equal(await page.locator('.lock.current a.chef-link[target="_blank"]').count(), 1);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  test('rom 13: rutene på lagerkartet kan markeres', async () => {
+    const { page, context } = await openAt('rom13', 0);
+    const cell = page.locator('.warehouse button').first();
+    await cell.click();
+    assert.equal(await cell.getAttribute('aria-pressed'), 'true');
+    await cell.click();
+    assert.equal(await cell.getAttribute('aria-pressed'), 'false');
+    assert.equal(await page.locator('.warehouse .dock').count(), 1);
+    await context.close();
+  });
+
+  test('rom 14: adgangskortet ligger som cookie, og lab-konsollen knekker hashen', async () => {
+    const { page, context, errors } = await openAt('rom14', 0);
+    const cookie = (await context.cookies()).find((c) => c.name === 'nisse_token');
+    assert.ok(cookie, 'cookien finnes');
+    const payload = JSON.parse(Buffer.from(cookie.value.split('.')[1], 'base64url').toString('utf8'));
+    assert.equal(payload.hemmelig_ord, fasit.rom14.jwt);
+    await page.locator('details.reveal summary').click();
+    assert.equal(await page.locator('details.reveal pre').innerText(), cookie.value);
+    const found = await page.evaluate(async () => {
+      const hits = [];
+      for (const r of window.lab.retter)
+        for (let d = 1; d <= 24; d++) {
+          const p = r + String(d).padStart(2, '0');
+          if ((await window.lab.sha256(p)) === window.lab.hash) hits.push(p);
+        }
+      return hits;
+    });
+    assert.deepEqual(found, [fasit.rom14.hash]);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  test('rom 15: hvelvkalkulatoren regner ut d og knekker den lille eksponenten', async () => {
+    const { page, context, errors } = await openAt('rom15', 0);
+    const calc = page.locator('.lock.current .calc-form');
+    await calc.locator('select').selectOption('inv');
+    assert.equal(await calc.locator('[data-f="b"]').isHidden(), true);
+    await calc.locator('textarea[name="a"]').fill('13');
+    await calc.locator('textarea[name="m"]').fill('2668');
+    await calc.locator('button').click();
+    assert.equal(await calc.locator('.calc-out').innerText(), fasit.rom15.privat);
+    await calc.locator('textarea[name="a"]').fill('abc');
+    await calc.locator('button').click();
+    assert.match(await calc.locator('.calc-out').innerText(), /ikke et heltall/);
+    assert.equal(await page.evaluate(() => typeof window.hvelv?.pow), 'function');
+    await context.close();
+
+    const s = await openAt('rom15', 2);
+    const c3 = s.page.locator('.lock.current .calc-form');
+    await c3.locator('select').selectOption('rot');
+    await c3.locator('textarea[name="a"]').fill(await s.page.locator('.lock.current .vals pre').nth(2).innerText());
+    await c3.locator('textarea[name="b"]').fill('3');
+    await c3.locator('button').click();
+    const out = await c3.locator('.calc-out').innerText();
+    assert.match(out, /eksakt ✓/);
+    await c3.locator('select').selectOption('tekst');
+    await c3.locator('textarea[name="a"]').fill(out.split(' ')[0]);
+    await c3.locator('button').click();
+    assert.equal(await c3.locator('.calc-out').innerText(), fasit.rom15.kuberot);
+    assert.deepEqual([...errors, ...s.errors], []);
+    await s.context.close();
   });
 });
 

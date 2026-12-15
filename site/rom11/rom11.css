@@ -1,0 +1,51 @@
+/* Rom 11 – julebord-tema */
+
+.sms {
+  max-width: 560px;
+  background: #2a2412;
+  border: 1px solid var(--line);
+  border-radius: 18px 18px 18px 4px;
+  padding: 10px 12px 2px;
+  margin: 14px 0;
+}
+.sms-from {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.sms pre {
+  font-size: 12.5px;
+}
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.people span {
+  background: #0005;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+.card-note ol {
+  margin: 6px 0 0;
+}
+.placecards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+.placecards span {
+  display: grid;
+  place-items: center;
+  min-width: 58px;
+  height: 46px;
+  padding: 0 8px;
+  background: #fffaf0;
+  color: #3a2c0c;
+  border-radius: 4px;
+  font: 700 1.1rem var(--mono);
+  box-shadow: 0 4px 0 #c9b27a, 0 8px 14px #0008;
+  border-top: 3px solid var(--accent-2);
+}

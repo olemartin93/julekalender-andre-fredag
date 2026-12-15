@@ -37,7 +37,7 @@ export function stats(progress) {
   return { raw, hints, penalty: hints * HINT_PENALTY_MS, total: raw + hints * HINT_PENALTY_MS, wrong: progress.wrong };
 }
 
-/** Liten snøfnugg-eksplosjon når en lås åpnes. */
+/** Liten snøeksplosjon når en lås åpnes. */
 function celebrate(el) {
   const rect = el.getBoundingClientRect();
   for (let i = 0; i < 24; i++) {

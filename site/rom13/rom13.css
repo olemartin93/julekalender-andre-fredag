@@ -1,0 +1,104 @@
+/* Rom 13 – lager-tema */
+
+.cmds {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+table.warehouse {
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-family: var(--mono);
+}
+.warehouse th {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.8rem;
+  padding: 2px 6px;
+}
+.warehouse td {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: repeating-linear-gradient(45deg, #2a2418, #2a2418 6px, #252015 6px, #252015 12px);
+  text-align: center;
+}
+.warehouse td.dock {
+  background: #1f3a2c;
+  font-size: 1.3rem;
+}
+.warehouse button {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: 700 1.05rem var(--mono);
+  cursor: pointer;
+}
+.warehouse button[aria-pressed='true'] {
+  background: var(--accent);
+  color: #1a1204;
+}
+.programs code {
+  font-size: 1rem;
+  background: #0006;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.programs li {
+  margin: 6px 0;
+}
+.barcodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.pkg {
+  background: #c9a46b;
+  color: #2b1f0c;
+  border-radius: 6px;
+  padding: 10px;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  box-shadow: 0 6px 14px #0008;
+}
+.pkg-no {
+  font-weight: 600;
+  justify-self: start;
+}
+.pkg .bars {
+  width: 100%;
+  height: 38px;
+  background: #fff
+    repeating-linear-gradient(
+      90deg,
+      #111 0 2px,
+      transparent 2px 4px,
+      #111 4px 5px,
+      transparent 5px 8px,
+      #111 8px 11px,
+      transparent 11px 12px
+    );
+  border: 6px solid #fff;
+  border-bottom-width: 2px;
+}
+.pkg code {
+  background: #fff;
+  width: 100%;
+  text-align: center;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  padding-bottom: 2px;
+}
+@media (max-width: 420px) {
+  .warehouse td {
+    width: 36px;
+    height: 36px;
+  }
+}

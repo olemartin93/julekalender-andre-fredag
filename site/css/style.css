@@ -115,6 +115,73 @@ body.theme-archive {
   --accent-2: #e0794f;
 }
 
+body.theme-card {
+  --bg: #1a0b14;
+  --bg2: #2a1020;
+  --card: #2b1222;
+  --card-2: #38182d;
+  --line: #643051;
+  --text: #fdeef5;
+  --muted: #d6abc2;
+  --accent: #ff6fa8;
+  --accent-2: #ffd36e;
+}
+body.theme-party {
+  --bg: #0f0d07;
+  --bg2: #1c180b;
+  --card: #221d0e;
+  --card-2: #2d2612;
+  --line: #5c4d22;
+  --text: #fbf4e2;
+  --muted: #cdbf98;
+  --accent: #e9c35a;
+  --accent-2: #e8414f;
+}
+body.theme-mail {
+  --bg: #0a1116;
+  --bg2: #0f1c24;
+  --card: #10202b;
+  --card-2: #152a38;
+  --line: #2a4d63;
+  --text: #e8f3f9;
+  --muted: #9ab9cb;
+  --accent: #4fc3f7;
+  --accent-2: #ff8a65;
+}
+body.theme-warehouse {
+  --bg: #12100c;
+  --bg2: #1d1a12;
+  --card: #221e15;
+  --card-2: #2c271b;
+  --line: #554a2f;
+  --text: #f5efe2;
+  --muted: #c4b896;
+  --accent: #ffb020;
+  --accent-2: #66d9a0;
+}
+body.theme-lab {
+  --bg: #04100c;
+  --bg2: #071a13;
+  --card: #0a2118;
+  --card-2: #0e2c20;
+  --line: #1f5a43;
+  --text: #dbfff0;
+  --muted: #86c4a9;
+  --accent: #2df5a3;
+  --accent-2: #f5d02d;
+}
+body.theme-vault {
+  --bg: #0d0d10;
+  --bg2: #17171d;
+  --card: #1b1b22;
+  --card-2: #24242d;
+  --line: #44444f;
+  --text: #f0f0f5;
+  --muted: #a8a8b8;
+  --accent: #c9a54a;
+  --accent-2: #e85b5b;
+}
+
 *,
 *::before,
 *::after {
@@ -616,6 +683,40 @@ ol.clues li {
   border-radius: 6px;
   font: inherit;
   padding: 3px;
+}
+
+/* ---------- Kodeblokker (CyberChef-gåter) ---------- */
+.codebox {
+  position: relative;
+  margin: 14px 0;
+}
+.codebox pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  padding-right: 92px;
+}
+.codebox .copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font: inherit;
+  font-size: 0.8rem;
+  background: var(--card-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.codebox .copy:hover {
+  border-color: var(--accent);
+}
+.chef-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
 }
 
 /* ---------- Forside: grupper ---------- */

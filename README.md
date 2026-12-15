@@ -1,17 +1,29 @@
 # 🎄 Julegåten – digitale escaperooms
 
-Ni julegåter / digitale escaperooms for team på 3–5 personer, laget som en ren statisk nettside
+Femten julegåter / digitale escaperooms for team på 3–5 personer, laget som en ren statisk nettside
 for GitHub Pages. Hovedsakelig laget for laptop, men fungerer også på mobil.
 
-**Lettere rom** (⭐/⭐⭐, ca. 15–30 min, ingen utviklerverktøy):
+Flere av rommene bruker [CyberChef](https://gchq.github.io/CyberChef/) – «kokkens» nettverktøy
+for koding og dekoding (Base64, hex, gzip, XOR, JWT …).
+
+**Lette rom** (⭐, ca. 15–25 min, ingen utviklerverktøy):
 
 | Rom | Tema | Låser | Ferdigheter |
 | --- | --- | --- | --- |
 | 🍪 **Pepperkakebakeriet** | Lærlingen har låst hele bakeriet | 3 | Kodelås-logikk, emoji-likninger (regnerekkefølge), logikkrutenett |
 | 🎠 **Julemarkedet** | Karusellen står stille og kassa er låst | 3 | Ordsøk, mini-sudoku, rekkefølge-logikk |
-| 📮 **Nissens postkontor** | Brevene til nissen har havnet i kaos | 3 | Akrostikon, flytskjema med grensetilfeller, Euler-sti |
+| 💌 **Det digitale julekortet** | Et julekort har blitt til rare tegn | 3 | CyberChef: Base64, hex (UTF-8), ROT13 + en gåte |
+| 🍽️ **Julebordet** | Kryptisk invitasjon og hemmelig nisse uten lapper | 3 | CyberChef: URL-dekoding, desimale bytes; ring-logikk |
 
-**Utfordrende rom** (⭐⭐⭐, ca. 35–60 min):
+**Middels rom** (⭐⭐, ca. 25–45 min):
+
+| Rom | Tema | Låser | Ferdigheter |
+| --- | --- | --- | --- |
+| 📮 **Nissens postkontor** | Brevene til nissen har havnet i kaos | 3 | Akrostikon, flytskjema med grensetilfeller, Euler-sti |
+| 📧 **Grinchens lekkede e-post** | Tre e-poster med hemmelige vedlegg | 3 | CyberChef: MIME/Base64, Base64 + Gunzip, XOR med én byte |
+| 🤖 **Gavelageret** | Lagerroboten er omprogrammert | 3 | Robotprogrammer med løkker, EAN-13-kontrollsiffer, CyberChef: Base32 |
+
+**Vanskelige rom** (⭐⭐⭐/⭐⭐⭐⭐, ca. 35–60 min):
 
 | Rom | Tema | Låser | Ferdigheter |
 | --- | --- | --- | --- |
@@ -21,6 +33,8 @@ for GitHub Pages. Hovedsakelig laget for laptop, men fungerer også på mobil.
 | 🏔️ **Ekspedisjonen** | Hent stjerna fra Grinchfjellet | 4 | Bro-og-lykt, kannegåte, spillteori (Nim), bokstavregning |
 | 💡 **Lysfabrikken** | Julelysfabrikken er i nødmodus | 4 | Binærtall, logiske porter, nonogram, «lys av»-puslespill |
 | 📜 **Nissens hemmelige arkiv** | Arkivaren tok med seg nøklene | 4 | Skytale, Polybius-kvadrat, bokstavsudoku, bokchiffer |
+| 🔐 **Nissens kryptolab** | Grinchen har vært i kryptolaben | 4 | Cookie + JWT, flerlags koding, affint chiffer (kjent klartekst), SHA-256 med ordliste |
+| 🗝️ **Grinchens RSA-hvelv** | Gavene er låst inne med RSA | 4 | RSA: privat nøkkel, faktorisering av liten n, e = 3 uten padding, Fermat-faktorisering |
 
 - Svarene sjekkes mot **PBKDF2-SHA256-hasher** (100 000 runder, saltet per lås), så de kan ikke leses
   ut av kildekoden – og korte tallsvar er tunge å brute-force.
@@ -78,7 +92,7 @@ site/                 ← publiseres
   js/crypto.js        normalisering + PBKDF2-hashing
   js/gm.js            skjult spillmester-meny
   js/storage.js       fremdrift i localStorage
-  js/ui.js            felles byggeklosser (ledetrådliste, kladdetabell)
+  js/ui.js            felles byggeklosser (ledetrådliste, kladdetabell, kodeblokk, CyberChef-lenke)
   romX/index.html     rommet
   romX/data.js        gåtedata + hasher (ingen DOM – testbart)
   romX/rom.js         visning og interaksjon

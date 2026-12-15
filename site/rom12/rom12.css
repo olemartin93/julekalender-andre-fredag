@@ -1,0 +1,35 @@
+/* Rom 12 – e-post-tema */
+
+.mail {
+  background: #f4f8fb;
+  color: #1c2a33;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 14px 0;
+  box-shadow: 0 10px 26px #0008;
+}
+.mail header {
+  background: #dde8ef;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.mail header .muted {
+  color: #5a7282;
+}
+.mail-body {
+  padding: 6px 14px 12px;
+}
+.mail-body p {
+  margin: 8px 0;
+}
+.attachment {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid #b9ccd8;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
