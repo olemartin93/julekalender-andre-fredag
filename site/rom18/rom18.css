@@ -1,0 +1,108 @@
+/* Rom 18 – avisas gåteside */
+
+.newspaper {
+  background: #f1ead6;
+  color: #2a261c;
+  border-radius: 4px;
+  padding: 16px;
+  margin: 14px 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  box-shadow: 0 10px 24px #0009;
+}
+.newspaper .muted {
+  color: #6d6550;
+}
+table.cw {
+  border-collapse: collapse;
+  margin: 0 auto 12px;
+}
+.cw th {
+  font: 600 0.8rem var(--sans);
+  padding-right: 6px;
+  color: #6d6550;
+}
+.cw td {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #2a261c;
+  background: #fff;
+}
+.cw td.void {
+  border: 0;
+  background: transparent;
+}
+.cw td.key {
+  background: #ffe27a;
+}
+.cw input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font: 700 1.05rem Georgia, serif;
+  color: #2a261c;
+  text-transform: uppercase;
+}
+.cw-clues {
+  margin: 0;
+  padding-left: 1.4em;
+  columns: 2 260px;
+}
+.ordle {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+}
+.ordle div {
+  display: flex;
+  gap: 6px;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  font: 700 1.4rem var(--sans);
+  color: #fff;
+  border-radius: 4px;
+}
+.tg {
+  background: #538d4e;
+}
+.ty {
+  background: #b59f3b;
+}
+.tx {
+  background: #3a3a3c;
+}
+.wordlist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+.wordlist button {
+  font: 600 0.9rem var(--mono);
+  background: var(--card-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.wordlist button[aria-pressed='true'] {
+  text-decoration: line-through;
+  opacity: 0.35;
+}
+.anagrams b {
+  font-family: var(--mono);
+  letter-spacing: 0.15em;
+  font-size: 1.1rem;
+}
+.anagrams li {
+  margin: 6px 0;
+}

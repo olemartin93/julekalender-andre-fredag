@@ -1,0 +1,54 @@
+/* Rom 17 – fyrstikker */
+
+.match-board {
+  background: #1a2a1f;
+  border: 10px solid #6b4423;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 14px 0;
+  box-shadow: inset 0 0 30px #0008, 0 10px 20px #0008;
+}
+.match-board svg {
+  display: block;
+  width: 100%;
+  max-height: 180px;
+}
+.match-board.square svg {
+  max-width: 300px;
+  max-height: none;
+  margin: 0 auto;
+}
+.stick line {
+  stroke: #e8c48a;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+.stick circle {
+  fill: #d2342b;
+}
+.stick[data-on='false'] line {
+  stroke: #ffffff26;
+  stroke-dasharray: 3 4;
+  stroke-width: 3;
+}
+.stick[data-on='false'] circle {
+  fill: transparent;
+}
+.stick[data-slot] {
+  cursor: pointer;
+}
+.stick[data-slot]:hover line,
+.stick[data-slot]:focus-visible line {
+  stroke: var(--accent-2);
+}
+.stick[data-slot]:focus {
+  outline: none;
+}
+
+/* Usynlig, bred treffflate rundt hver fyrstikk – lett å treffe med fingeren */
+.stick[data-on] line.hit,
+.stick line.hit {
+  stroke: transparent;
+  stroke-width: 16;
+  stroke-dasharray: none;
+}

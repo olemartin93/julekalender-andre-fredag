@@ -182,6 +182,106 @@ body.theme-vault {
   --accent-2: #e85b5b;
 }
 
+body.theme-phone {
+  --bg: #0b130b;
+  --bg2: #142414;
+  --card: #152515;
+  --card-2: #1b301b;
+  --line: #355a35;
+  --text: #e6f5df;
+  --muted: #9dbf94;
+  --accent: #9fe870;
+  --accent-2: #f5c84b;
+}
+body.theme-match {
+  --bg: #140c08;
+  --bg2: #24140c;
+  --card: #26170f;
+  --card-2: #321f14;
+  --line: #5e3a25;
+  --text: #fbeee4;
+  --muted: #d1b29c;
+  --accent: #ff7a3d;
+  --accent-2: #ffd166;
+}
+body.theme-paper {
+  --bg: #12110e;
+  --bg2: #1e1c17;
+  --card: #201e18;
+  --card-2: #2a2720;
+  --line: #57513f;
+  --text: #f4efe2;
+  --muted: #c2b9a0;
+  --accent: #e8d9a8;
+  --accent-2: #e8414f;
+}
+body.theme-enigma {
+  --bg: #0e100b;
+  --bg2: #191c13;
+  --card: #1c2016;
+  --card-2: #252a1c;
+  --line: #4a5236;
+  --text: #eef0e2;
+  --muted: #b4b896;
+  --accent: #d6c27a;
+  --accent-2: #e8714f;
+}
+body.theme-it {
+  --bg: #0c0b18;
+  --bg2: #15132a;
+  --card: #18162e;
+  --card-2: #211e3d;
+  --line: #3f3a6e;
+  --text: #ecebff;
+  --muted: #aaa6d6;
+  --accent: #8c7dff;
+  --accent-2: #4fe0c0;
+}
+body.theme-snow {
+  --bg: #0a1420;
+  --bg2: #122233;
+  --card: #132438;
+  --card-2: #1a2f48;
+  --line: #36577a;
+  --text: #f1f8ff;
+  --muted: #a9c4de;
+  --accent: #9fd8ff;
+  --accent-2: #ffffff;
+}
+body.theme-workshop {
+  --bg: #120d08;
+  --bg2: #20170e;
+  --card: #231a10;
+  --card-2: #2e2215;
+  --line: #5b4428;
+  --text: #f8efe3;
+  --muted: #cbb597;
+  --accent: #f0a04b;
+  --accent-2: #7fd1ae;
+}
+body.theme-code {
+  --bg: #0d0a14;
+  --bg2: #171222;
+  --card: #1a1426;
+  --card-2: #231b33;
+  --line: #45375f;
+  --text: #f0eaff;
+  --muted: #b3a7cf;
+  --accent: #c792ea;
+  --accent-2: #c3e88d;
+}
+body.theme-eve {
+  --bg: #12070a;
+  --bg2: #230d12;
+  --card: #250e14;
+  --card-2: #31131b;
+  --line: #63263a;
+  --text: #fff0f2;
+  --muted: #dcaab6;
+  --accent: #ffcf5c;
+  --accent-2: #ff5e7a;
+}
+
 *,
 *::before,
 *::after {
@@ -838,4 +938,193 @@ ol.clues li {
   .btn {
     justify-content: center;
   }
+}
+
+/* ---------- Julekalender (forside) ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.hero .subtitle {
+  font-size: 1.2rem;
+  color: var(--accent-2);
+  font-weight: 600;
+  margin-top: 4px;
+}
+.today-line {
+  font-weight: 600;
+  color: var(--text) !important;
+}
+.calendar-wrap {
+  margin-top: 28px;
+  padding: clamp(10px, 2.5vw, 24px);
+  border-radius: 20px;
+  background: radial-gradient(circle at 20% 0%, #2a3f63aa, transparent 60%),
+    linear-gradient(160deg, #13284a, #0d1a30);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 50px #0009, inset 0 0 0 6px #ffffff08;
+}
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.6vw, 16px);
+}
+@media (min-width: 560px) {
+  .calendar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 760px) {
+  .calendar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .calendar {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.door {
+  position: relative;
+  min-height: 236px;
+  border-radius: 12px;
+  perspective: 800px;
+}
+.door .door-inner {
+  height: 100%;
+  padding: 14px 14px 12px;
+  gap: 4px;
+  border-radius: 12px;
+}
+.door .num {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font: 700 1.6rem var(--display);
+  color: var(--accent-2);
+  line-height: 1;
+}
+.door .icon {
+  font-size: 1.9rem;
+}
+.door h2 {
+  font-size: 1.02rem;
+  padding-right: 24px;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.door p {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.door .stars {
+  font-size: 0.8rem;
+  letter-spacing: -2px;
+}
+.door .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.door .tag {
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.door .meta {
+  font-size: 0.8rem;
+}
+.door .meta.done {
+  color: var(--ok);
+  font-weight: 600;
+}
+.door .meta.started {
+  color: var(--accent-2);
+}
+.door[data-state='open'] .door-inner::before,
+.door[data-state='scratched'] .door-inner::before {
+  /* Den åpne lukedøra, brettet til siden */
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -2px;
+  width: 9px;
+  border-radius: 12px 0 0 12px;
+  background: linear-gradient(90deg, #8e1622, #d63a46);
+  box-shadow: 2px 0 6px #0008;
+}
+.door.today .door-inner {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 2px var(--accent-2), 0 0 24px #f6c34a66;
+}
+.door.eve .door-inner {
+  background: linear-gradient(180deg, #3a1420, #22101a);
+}
+.door[data-state='scratched'] .door-inner {
+  border-style: dashed;
+}
+.door canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  cursor: grab;
+  touch-action: pan-y;
+  box-shadow: 0 6px 16px #0009;
+  transition: opacity 0.4s;
+}
+.door.scratching canvas {
+  cursor: grabbing;
+}
+.door canvas:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 2px;
+}
+.open-early {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  font: 600 0.7rem var(--sans);
+  color: #fff7e0;
+  background: #0006;
+  border: 1px solid #ffd36e88;
+  border-radius: 999px;
+  padding: 3px 10px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.door:hover .open-early,
+.open-early:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .open-early {
+    opacity: 0.85;
+  }
+}
+.legend {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 16px 0 0;
+}
+.wrap.wide {
+  max-width: 1180px;
+}
+.wrap.wide .rules {
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
 }

@@ -1,0 +1,64 @@
+/* Rom 23 – kodeverkstedet */
+
+table.rx {
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+.rx th {
+  font-weight: 400;
+}
+.rx th code {
+  font-size: 0.85rem;
+  color: var(--accent-2);
+}
+.rx th.col {
+  vertical-align: bottom;
+  padding: 0 4px 8px;
+}
+.rx th.col code {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: inline-block;
+}
+.rx th.row {
+  text-align: right;
+  padding-right: 10px;
+  white-space: nowrap;
+}
+.rx td {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid var(--line);
+  background: #0006;
+}
+.rx input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: center;
+  font: 700 1.4rem var(--mono);
+}
+pre.pseudo {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--accent-2);
+}
+table.db {
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+}
+.db th,
+.db td {
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  text-align: left;
+}
+.db th {
+  background: var(--card-2);
+  color: var(--accent);
+}

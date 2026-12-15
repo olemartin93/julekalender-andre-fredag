@@ -1,40 +1,51 @@
 # 🎄 Julegåten – digitale escaperooms
 
-Femten julegåter / digitale escaperooms for team på 3–5 personer, laget som en ren statisk nettside
-for GitHub Pages. Hovedsakelig laget for laptop, men fungerer også på mobil.
+En **julekalender med 24 luker** – hver luke er et digitalt escaperom for team på 3–5 personer. Laget som
+en ren statisk nettside for GitHub Pages. Hovedsakelig laget for laptop, men fungerer også på mobil.
 
 Flere av rommene bruker [CyberChef](https://gchq.github.io/CyberChef/) – «kokkens» nettverktøy
-for koding og dekoding (Base64, hex, gzip, XOR, JWT …).
+for koding og dekoding (Base64, hex, gzip, XOR, JWT, Enigma …).
 
-**Lette rom** (⭐, ca. 15–25 min, ingen utviklerverktøy):
+## Kalenderen
 
-| Rom | Tema | Låser | Ferdigheter |
-| --- | --- | --- | --- |
-| 🍪 **Pepperkakebakeriet** | Lærlingen har låst hele bakeriet | 3 | Kodelås-logikk, emoji-likninger (regnerekkefølge), logikkrutenett |
-| 🎠 **Julemarkedet** | Karusellen står stille og kassa er låst | 3 | Ordsøk, mini-sudoku, rekkefølge-logikk |
-| 💌 **Det digitale julekortet** | Et julekort har blitt til rare tegn | 3 | CyberChef: Base64, hex (UTF-8), ROT13 + en gåte |
-| 🍽️ **Julebordet** | Kryptisk invitasjon og hemmelig nisse uten lapper | 3 | CyberChef: URL-dekoding, desimale bytes; ring-logikk |
+- Forsiden viser 24 luker i blandet rekkefølge. **Luke N åpner seg N. desember** (lokal tid, året står i
+  `CALENDAR_YEAR` i `site/js/calendar.js`). Etter 24. desember er alle åpne; før 1. desember er alle lukket.
+- Lukkede luker har en folie som kan **skrapes av** (mus eller finger), eller åpnes med knappen
+  «Åpne luka» / Enter. Skrapte luker huskes i nettleseren.
+- Luker der laget allerede har løst låser, vises alltid som åpne, med ✅ eller 🔓 x/y.
+- «Nullstill alt» i spillmester-menyen nullstiller også skrapte luker.
 
-**Middels rom** (⭐⭐, ca. 25–45 min):
+| Luke | Rom | Nivå | Låser | Ferdigheter |
+| --- | --- | --- | --- | --- |
+| 1 | 💻 **Grinchens bakdør** | ⭐⭐⭐ | 5 | Kildekode, nettleserkonsoll, XOR/Vigenère, Einstein-gåte, JS-indeksering |
+| 2 | 🦌 **Reinsdyr-logistikk** | ⭐⭐⭐ | 4 | Morse, korteste vei, logikkrutenett, ryggsekkproblemet |
+| 3 | 🕵️ **Mysteriet på verkstedet** | ⭐⭐⭐ | 3 | Sannsiger/løgner-logikk, Nettverk-fanen, symbolchiffer |
+| 4 | 🍪 **Pepperkakebakeriet** | ⭐ | 3 | Kodelås-logikk, emoji-likninger, logikkrutenett |
+| 5 | 📮 **Nissens postkontor** | ⭐⭐ | 3 | Akrostikon, flytskjema med grensetilfeller, Euler-sti |
+| 6 | 🎠 **Julemarkedet** | ⭐ | 3 | Ordsøk, mini-sudoku, rekkefølge-logikk |
+| 7 | 🏔️ **Ekspedisjonen** | ⭐⭐⭐ | 4 | Bro-og-lykt, kannegåte, spillteori (Nim), bokstavregning |
+| 8 | 💡 **Lysfabrikken** | ⭐⭐⭐ | 4 | Binærtall, logiske porter, nonogram, «lys av»-puslespill |
+| 9 | 📜 **Nissens hemmelige arkiv** | ⭐⭐⭐ | 4 | Skytale, Polybius-kvadrat, bokstavsudoku, bokchiffer |
+| 10 | 💌 **Det digitale julekortet** | ⭐ | 3 | CyberChef: Base64, hex (UTF-8), ROT13 + en gåte |
+| 11 | 🍽️ **Julebordet** | ⭐ | 3 | CyberChef: URL-dekoding, desimale bytes; ring-logikk |
+| 12 | 📧 **Grinchens lekkede e-post** | ⭐⭐ | 3 | CyberChef: MIME/Base64, Base64 + Gunzip, XOR med én byte |
+| 13 | 🤖 **Gavelageret** | ⭐⭐ | 3 | Robotprogrammer med løkker, EAN-13-kontrollsiffer, CyberChef: Base32 |
+| 14 | 🔐 **Nissens kryptolab** | ⭐⭐⭐⭐ | 4 | Cookie + JWT, flerlags koding, affint chiffer, SHA-256 med ordliste |
+| 15 | 🗝️ **Grinchens RSA-hvelv** | ⭐⭐⭐⭐ | 4 | RSA: privat nøkkel, faktorisering, e = 3 uten padding, Fermat-faktorisering |
+| 16 | 📱 **Nissens gamle mobil** | ⭐ | 3 | Multitap-SMS, bokstaver på telefontastaturet, tastatur-forskyvning |
+| 17 | 🔥 **Fyrstikkfabrikken** | ⭐⭐ | 3 | Fyrstikklikninger (1 og 2 trekk, interaktive), tell kvadrater |
+| 18 | 📰 **Julenummeret** | ⭐ | 3 | Kryssord med løsningsord, ordgåte (Wordle-logikk), anagrammer |
+| 19 | ⚙️ **Enigma-maskinen** | ⭐⭐⭐⭐ | 4 | CyberChef: Enigma – kjent oppsett, ukjent startposisjon, plugboard som tall, rotorlogikk |
+| 20 | 🖥️ **IT-avdelingen** | ⭐⭐ | 3 | Fargekoder som hex-tekst, whitespace-steganografi, Unix-tid (med millisekund-felle) |
+| 21 | ❄️ **Snølabyrinten** | ⭐ | 3 | Labyrint, telling av veier (Pascal), glidepuslespill på is (interaktivt) |
+| 22 | 🛠️ **Verkstedets produksjonsplan** | ⭐⭐ | 3 | Kritisk linje, KenKen, «sjøslag»-logikk |
+| 23 | 👩‍💻 **Kodeverkstedet** | ⭐⭐ | 3 | Regex-kryssord, følg et program, SQL med ORDER BY/LIMIT/OFFSET |
+| 24 | 🎄 **Julaften i Grinchens hule** | ⭐⭐⭐ | 4 | Bacon-chiffer i store/små bokstaver, grunnstoffer, Rail Fence, prefikskode (Huffman-tre) |
 
-| Rom | Tema | Låser | Ferdigheter |
-| --- | --- | --- | --- |
-| 📮 **Nissens postkontor** | Brevene til nissen har havnet i kaos | 3 | Akrostikon, flytskjema med grensetilfeller, Euler-sti |
-| 📧 **Grinchens lekkede e-post** | Tre e-poster med hemmelige vedlegg | 3 | CyberChef: MIME/Base64, Base64 + Gunzip, XOR med én byte |
-| 🤖 **Gavelageret** | Lagerroboten er omprogrammert | 3 | Robotprogrammer med løkker, EAN-13-kontrollsiffer, CyberChef: Base32 |
+Nivå: ⭐ lett (15–25 min, ingen utviklerverktøy) · ⭐⭐ middels (25–45 min) · ⭐⭐⭐ vanskelig ·
+⭐⭐⭐⭐ svært vanskelig (40–60 min).
 
-**Vanskelige rom** (⭐⭐⭐/⭐⭐⭐⭐, ca. 35–60 min):
-
-| Rom | Tema | Låser | Ferdigheter |
-| --- | --- | --- | --- |
-| 💻 **Grinchens bakdør** | Grinchen har hacket nissens gaveserver | 5 | Kildekode, nettleserkonsoll, XOR/Vigenère, Einstein-gåte, JS-indeksering |
-| 🦌 **Reinsdyr-logistikk** | Sledesentralen har krasjet | 4 | Morse, korteste vei, logikkrutenett, ryggsekkproblemet |
-| 🕵️ **Mysteriet på verkstedet** | Hvem saboterte pakkebåndet? | 3 | Sannsiger/løgner-logikk, Nettverk-fanen, symbolchiffer |
-| 🏔️ **Ekspedisjonen** | Hent stjerna fra Grinchfjellet | 4 | Bro-og-lykt, kannegåte, spillteori (Nim), bokstavregning |
-| 💡 **Lysfabrikken** | Julelysfabrikken er i nødmodus | 4 | Binærtall, logiske porter, nonogram, «lys av»-puslespill |
-| 📜 **Nissens hemmelige arkiv** | Arkivaren tok med seg nøklene | 4 | Skytale, Polybius-kvadrat, bokstavsudoku, bokchiffer |
-| 🔐 **Nissens kryptolab** | Grinchen har vært i kryptolaben | 4 | Cookie + JWT, flerlags koding, affint chiffer (kjent klartekst), SHA-256 med ordliste |
-| 🗝️ **Grinchens RSA-hvelv** | Gavene er låst inne med RSA | 4 | RSA: privat nøkkel, faktorisering av liten n, e = 3 uten padding, Fermat-faktorisering |
+## Funksjoner
 
 - Svarene sjekkes mot **PBKDF2-SHA256-hasher** (100 000 runder, saltet per lås), så de kan ikke leses
   ut av kildekoden – og korte tallsvar er tunge å brute-force.
@@ -59,10 +70,13 @@ npm test                             # enhetstester + ende-til-ende
 ```
 
 - `tests/answers.test.mjs` – fasiten åpner hver lås, svar-normalisering, ingen svar i klartekst på siden.
-- `tests/puzzles.test.mjs` – beviser at hver gåte har **nøyaktig én løsning** (løsere for zebra-gåter,
+- `tests/puzzles.test.mjs` og `tests/puzzles2.test.mjs` – beviser at hver gåte har **nøyaktig én løsning** (løsere for zebra-gåter,
   korteste rute, ryggsekk, sannsiger/løgner, dørlogg, chiffer, kodelås, sudoku, nonogram, bro-og-lykt,
-  kannegåte, Nim, bokstavregning, Euler-sti og «lys av»), og at «fellene» faktisk gir feil svar.
-- `tests/e2e.test.mjs` – spiller gjennom alle rommene i Chromium, tester konsoll-API, simulatorene,
+  kannegåte, Nim, bokstavregning, Euler-sti, «lys av», fyrstikker, ordgåte, Enigma, labyrint, isflak,
+  KenKen, sjøslag og regex-kryssord), og at «fellene» faktisk gir feil svar.
+- `tests/calendar.test.mjs` – 24 luker, én per rom, og at lukene åpnes på riktig dato.
+- `tests/e2e.test.mjs` – spiller gjennom alle rommene i Chromium, tester kalenderen (dato, skraping,
+  åpning før tiden, fremdrift på lukene), konsoll-API, simulatorene,
   spillmester-meny, hint, ventetid og at mobilvisningen ikke scroller sidelengs.
 
 ## Publisering på GitHub Pages
@@ -79,14 +93,19 @@ npm test                             # enhetstester + ende-til-ende
 2. `npm run hash` oppdaterer hashene automatisk.
 3. `npm test` sjekker at alt fortsatt henger sammen.
 
-Nytt rom: lag `site/romN/` (kopier et eksisterende rom), legg det til i `rooms` i `site/js/gm.js`,
-på forsiden og i `tests/fasit.mjs`, og skriv en test i `tests/puzzles.test.mjs` som beviser at gåtene er entydige.
+Bytte ut et rom: lag `site/romN/` (kopier et eksisterende rom), legg det til i `rooms` i `site/js/gm.js`,
+pek en luke på det i `doors` i `site/js/calendar.js`, legg svarene i `tests/fasit.mjs`, og skriv en test
+som beviser at gåtene er entydige.
+
+Ny sesong: endre `CALENDAR_YEAR` i `site/js/calendar.js` (og datoene i `tests/calendar.test.mjs` følger med).
 
 ## Struktur
 
 ```
 site/                 ← publiseres
-  index.html          forside
+  index.html          forside (julekalenderen)
+  js/calendar.js      luker → rom, og hvilke luker som er åpne i dag
+  js/front.js         tegner kalenderen og skrapefolien
   css/style.css       felles stil
   js/engine.js        låser, hint, tidtaker, finale
   js/crypto.js        normalisering + PBKDF2-hashing

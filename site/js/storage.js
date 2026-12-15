@@ -35,3 +35,35 @@ export function resetProgress(roomId) {
     /* ignorer */
   }
 }
+
+// Luker som er skrapt opp før tiden (liste med dagnummer).
+const SCRATCH_KEY = PREFIX + 'skrapt';
+
+export function loadScratched() {
+  try {
+    const raw = localStorage.getItem(SCRATCH_KEY);
+    if (raw) return new Set(JSON.parse(raw));
+  } catch {
+    /* ignorer */
+  }
+  return new Set(memory.get(SCRATCH_KEY) ?? []);
+}
+
+export function saveScratched(days) {
+  const list = [...days].sort((a, b) => a - b);
+  memory.set(SCRATCH_KEY, list);
+  try {
+    localStorage.setItem(SCRATCH_KEY, JSON.stringify(list));
+  } catch {
+    /* ignorer */
+  }
+}
+
+export function resetScratched() {
+  memory.delete(SCRATCH_KEY);
+  try {
+    localStorage.removeItem(SCRATCH_KEY);
+  } catch {
+    /* ignorer */
+  }
+}

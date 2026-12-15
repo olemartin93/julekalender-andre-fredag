@@ -1,0 +1,87 @@
+/* Rom 19 – Enigma */
+
+.lampboard {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  background: #1d1b16;
+  border: 6px solid #3e3a2c;
+  border-radius: 10px;
+  padding: 12px 8px;
+  margin: 10px 0 16px;
+}
+.lampboard div {
+  display: flex;
+  gap: 6px;
+}
+.lampboard span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #2c2a22;
+  border: 2px solid #55503c;
+  font: 700 0.75rem var(--mono);
+  color: #8d876c;
+}
+.lampboard span:nth-child(3n + 1) {
+  animation: lamp 4s infinite;
+}
+@keyframes lamp {
+  0%,
+  92%,
+  100% {
+    background: #2c2a22;
+    color: #8d876c;
+  }
+  95% {
+    background: #ffd46b;
+    color: #2c2a22;
+  }
+}
+table.codebook {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 520px;
+  margin: 14px 0;
+  background: #e9e2c8;
+  color: #2a2618;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  box-shadow: 0 8px 18px #0008;
+}
+.codebook caption {
+  caption-side: top;
+  text-align: left;
+  background: #8a2c22;
+  color: #fff;
+  padding: 6px 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.codebook th,
+.codebook td {
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px dashed #b6ad8a;
+}
+.codebook th {
+  font-weight: 400;
+  color: #5d5640;
+}
+.codebook td {
+  font-weight: 700;
+}
+@media (max-width: 420px) {
+  .lampboard span {
+    width: 22px;
+    height: 22px;
+    font-size: 0.65rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lampboard span {
+    animation: none !important;
+  }
+}

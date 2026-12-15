@@ -50,15 +50,6 @@ async function playRoom(room) {
 }
 
 describe('gjennomspilling', () => {
-  test('forsiden viser alle rommene', async () => {
-    const { page, context, errors } = await newPage();
-    await page.goto(base);
-    assert.equal(await page.locator('.room-card').count(), rooms.length);
-    for (const r of rooms) assert.equal(await page.locator(`.room-card[data-room="${r.id}"]`).count(), 1, r.id);
-    assert.deepEqual(errors, []);
-    await context.close();
-  });
-
   for (const room of rooms) {
     test(`${room.title}: fasiten løser hele rommet`, async () => {
       const { context } = await playRoom(room);
@@ -73,6 +64,114 @@ describe('gjennomspilling', () => {
     await page.reload();
     await page.locator('.lock.current[data-lock="rute"]').waitFor();
     assert.equal(await page.locator('details.lock.solved').count(), 1);
+    await context.close();
+  });
+});
+
+describe('julekalenderen på forsiden', () => {
+  /** Åpner forsiden som om det var en gitt dato. */
+  async function frontAt(date, opts = {}) {
+    const ctx = await newPage(opts);
+    await ctx.page.clock.setFixedTime(new Date(date));
+    await ctx.page.goto(base);
+    await ctx.page.locator('#calendar .door').first().waitFor();
+    return ctx;
+  }
+  const doorsIn = (page, state) => page.locator(`#calendar .door[data-state="${state}"]`);
+
+  test('24 luker, én per rom, og luke 1–15 er åpne 15. desember', async () => {
+    const { page, context, errors } = await frontAt('2026-12-15T10:00:00');
+    assert.equal(await page.locator('#calendar .door').count(), 24);
+    assert.equal(await page.locator('.room-card').count(), rooms.length);
+    rooms.forEach((r, i) => assert.ok(r.id === `rom${i + 1}`));
+    for (const r of rooms) assert.equal(await page.locator(`.room-card[data-room="${r.id}"]`).count(), 1, r.id);
+    assert.equal(await doorsIn(page, 'open').count(), 15);
+    assert.equal(await doorsIn(page, 'closed').count(), 9);
+    assert.equal(await doorsIn(page, 'closed').locator('canvas').count(), 9);
+    for (let d = 1; d <= 15; d++) assert.equal(await page.locator(`.door[data-day="${d}"]`).getAttribute('data-state'), 'open');
+    assert.equal(await page.locator('.door.today').getAttribute('data-day'), '15');
+    assert.match(await page.locator('#today-line').innerText(), /15\. desember/);
+    // Lenka bak folien kan ikke nås før luka er åpnet
+    assert.equal(await page.locator('.door[data-day="20"] a').evaluate((a) => a.inert), true);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  test('en luke kan åpnes før tiden med knappen eller Enter, og forblir åpen', async () => {
+    const { page, context, errors } = await frontAt('2026-12-15T10:00:00');
+    const d20 = page.locator('.door[data-day="20"]');
+    await d20.locator('[data-open]').click();
+    assert.equal(await d20.getAttribute('data-state'), 'scratched');
+    await d20.locator('canvas').waitFor({ state: 'detached' });
+    assert.equal(await d20.locator('a').evaluate((a) => a.inert), false);
+    const d23 = page.locator('.door[data-day="23"]');
+    await d23.locator('canvas').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await d23.getAttribute('data-state'), 'scratched');
+    await page.reload();
+    await page.locator('#calendar .door').first().waitFor();
+    assert.equal(await doorsIn(page, 'scratched').count(), 2);
+    assert.equal(await doorsIn(page, 'closed').count(), 7);
+    await page.locator('.door[data-day="20"] a').click();
+    await page.waitForURL(/rom20\/$/);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  test('en luke kan skrapes opp med musa', async () => {
+    const { page, context, errors } = await frontAt('2026-12-15T10:00:00');
+    const door = page.locator('.door[data-day="17"]');
+    await door.scrollIntoViewIfNeeded();
+    const box = await door.locator('canvas').boundingBox();
+    await page.mouse.move(box.x + 5, box.y + 5);
+    await page.mouse.down();
+    // Sikk-sakk over hele luka
+    for (let y = 0.05; y <= 1; y += 0.08) {
+      await page.mouse.move(box.x + box.width * 0.02, box.y + box.height * y, { steps: 4 });
+      await page.mouse.move(box.x + box.width * 0.98, box.y + box.height * y, { steps: 4 });
+    }
+    await page.mouse.up();
+    await page.waitForFunction(() => document.querySelector('.door[data-day="17"]').dataset.state === 'scratched');
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  test('løste og påbegynte rom vises på luka, også bak en lukket dato', async () => {
+    const { page, context } = await newPage();
+    await page.clock.setFixedTime(new Date('2026-12-15T10:00:00'));
+    await page.goto(new URL('rom4/#spillmester', base).href);
+    await page.locator('.gm-overlay [data-room="rom4"][data-solved="3"]').click();
+    await page.locator('.finale').waitFor();
+    await page.goto(new URL('rom22/#spillmester', base).href);
+    await page.locator('.gm-overlay [data-room="rom22"][data-solved="1"]').click();
+    await page.locator('.lock.current').waitFor();
+    await page.goto(base);
+    await page.locator('#calendar .door').first().waitFor();
+    assert.match(await page.locator('.door[data-day="4"] .meta').innerText(), /Fullført/);
+    const d22 = page.locator('.door[data-day="22"]');
+    assert.equal(await d22.getAttribute('data-state'), 'scratched');
+    assert.match(await d22.locator('.meta').innerText(), /1\/3/);
+    await context.close();
+  });
+
+  test('før desember er alt lukket, på julaften er alt åpent', async () => {
+    const nov = await frontAt('2026-11-20T10:00:00');
+    assert.equal(await doorsIn(nov.page, 'closed').count(), 24);
+    assert.match(await nov.page.locator('#today-line').innerText(), /1\. desember/);
+    await nov.context.close();
+    const eve = await frontAt('2026-12-24T18:00:00');
+    assert.equal(await doorsIn(eve.page, 'open').count(), 24);
+    assert.equal(await eve.page.locator('#calendar canvas').count(), 0);
+    await eve.context.close();
+  });
+
+  test('«Nullstill alt» lukker skrapte luker igjen', async () => {
+    const { page, context } = await frontAt('2026-12-15T10:00:00');
+    await page.locator('.door[data-day="24"] [data-open]').click();
+    await page.keyboard.type('hohoho');
+    await Promise.all([page.waitForEvent('load'), page.locator('.gm-overlay [data-reset="*"]').click()]);
+    await page.locator('#calendar .door').first().waitFor();
+    assert.equal(await page.locator('.door[data-day="24"]').getAttribute('data-state'), 'closed');
     await context.close();
   });
 });
@@ -392,6 +491,85 @@ describe('gåtespesifikt – CyberChef- og kryptorom', () => {
     assert.equal(await c3.locator('.calc-out').innerText(), fasit.rom15.kuberot);
     assert.deepEqual([...errors, ...s.errors], []);
     await s.context.close();
+  });
+});
+
+describe('gåtespesifikt – julekalenderens nye rom', () => {
+  test('rom 17: fyrstikker kan flyttes og legges tilbake', async () => {
+    const { page, context, errors } = await openAt('rom17', 0);
+    const hand = page.locator('[data-hand]');
+    // 13+6=26 → 19+6=25: ta e fra sekseren i svaret og legg den som f i treeren
+    await page.locator('[data-slot="6e"]').click();
+    assert.match(await hand.innerText(), /1 fyrstikk$/);
+    await page.locator('[data-slot="1f"]').click();
+    assert.match(await hand.innerText(), /0 fyrstikker/);
+    assert.equal(await page.locator('[data-slot="1f"]').getAttribute('data-on'), 'true');
+    assert.equal(await page.locator('[data-slot="6e"]').getAttribute('data-on'), 'false');
+    // Et tomt spor kan ikke fylles uten fyrstikk i hånda
+    await page.locator('[data-slot="0a"]').click();
+    assert.equal(await page.locator('[data-slot="0a"]').getAttribute('data-on'), 'false');
+    await page.locator('.lock.current [data-reset]').click();
+    assert.equal(await page.locator('[data-slot="6e"]').getAttribute('data-on'), 'true');
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  test('rom 21: reinsdyret kommer fram til høyet på færrest mulig trekk', async () => {
+    const { ice } = await import('../site/rom21/data.js');
+    const n = ice.length;
+    const dirs = { up: [-1, 0], left: [0, -1], down: [1, 0], right: [0, 1] };
+    const slide = ([r, c], [dr, dc]) => {
+      while (r + dr >= 0 && c + dc >= 0 && r + dr < n && c + dc < n && ice[r + dr][c + dc] !== '#') [r, c] = [r + dr, c + dc];
+      return [r, c];
+    };
+    const start = [ice.findIndex((row) => row.includes('S')), 0];
+    start[1] = ice[start[0]].indexOf('S');
+    const prev = { [start.join()]: null };
+    const q = [start];
+    let goal;
+    while (q.length && !goal) {
+      const cur = q.shift();
+      for (const [name, d] of Object.entries(dirs)) {
+        const nx = slide(cur, d);
+        if (nx.join() in prev) continue;
+        prev[nx.join()] = [cur, name];
+        if (ice[nx[0]][nx[1]] === 'H') goal = nx;
+        q.push(nx);
+      }
+    }
+    const route = [];
+    for (let k = goal.join(); prev[k]; k = prev[k][0].join()) route.unshift(prev[k][1]);
+    assert.equal(String(route.length), fasit.rom21.isflak);
+
+    const { page, context, errors } = await openAt('rom21', 2);
+    for (const d of route) await page.locator(`[data-dir="${d}"]`).click();
+    assert.match(await page.locator('[data-ice-status]').innerText(), new RegExp(`fram etter ${route.length} trekk`));
+    await page.locator('[data-ice-reset]').click();
+    assert.match(await page.locator('[data-ice-status]').innerText(), /Trekk: 0/);
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+
+  test('rom 22: hyllerutene veksler mellom kasse, tom og umerket', async () => {
+    const { page, context } = await openAt('rom22', 2);
+    const cell = page.locator('.shelf button').first();
+    for (const s of ['1', '2', '0']) {
+      await cell.click();
+      assert.equal(await cell.getAttribute('data-s'), s);
+    }
+    await context.close();
+  });
+
+  test('rom 23: regex-kryssordet sier fra når alt matcher', async () => {
+    const { page, context, errors } = await openAt('rom23', 0);
+    const inputs = page.locator('.rx input');
+    const letters = [...'MØRKETIDB'];
+    for (let i = 0; i < 9; i++) await inputs.nth(i).fill(letters[i].toLowerCase());
+    assert.match(await page.locator('[data-rx]').innerText(), /Matcher ikke: rad 3, kolonne 3/);
+    await inputs.nth(8).fill('A');
+    assert.match(await page.locator('[data-rx]').innerText(), /Alle seks/);
+    assert.deepEqual(errors, []);
+    await context.close();
   });
 });
 

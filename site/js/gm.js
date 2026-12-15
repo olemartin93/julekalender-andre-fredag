@@ -16,9 +16,18 @@ import { room as rom12 } from '../rom12/data.js';
 import { room as rom13 } from '../rom13/data.js';
 import { room as rom14 } from '../rom14/data.js';
 import { room as rom15 } from '../rom15/data.js';
-import { emptyProgress, loadProgress, resetProgress, saveProgress } from './storage.js';
+import { room as rom16 } from '../rom16/data.js';
+import { room as rom17 } from '../rom17/data.js';
+import { room as rom18 } from '../rom18/data.js';
+import { room as rom19 } from '../rom19/data.js';
+import { room as rom20 } from '../rom20/data.js';
+import { room as rom21 } from '../rom21/data.js';
+import { room as rom22 } from '../rom22/data.js';
+import { room as rom23 } from '../rom23/data.js';
+import { room as rom24 } from '../rom24/data.js';
+import { emptyProgress, loadProgress, resetProgress, resetScratched, saveProgress } from './storage.js';
 
-export const rooms = [rom1, rom2, rom3, rom4, rom5, rom6, rom7, rom8, rom9, rom10, rom11, rom12, rom13, rom14, rom15];
+export const rooms = [rom1, rom2, rom3, rom4, rom5, rom6, rom7, rom8, rom9, rom10, rom11, rom12, rom13, rom14, rom15, rom16, rom17, rom18, rom19, rom20, rom21, rom22, rom23, rom24];
 const SECRET = 'hohoho';
 const base = new URL('../', import.meta.url);
 
@@ -77,7 +86,7 @@ export function openGm() {
         .join('')}
       <footer class="gm-foot">
         <a href="${base.href}">← Til forsiden</a>
-        <button type="button" class="gm-reset" data-reset="*">Nullstill alt</button>
+        <button type="button" class="gm-reset" data-reset="*">Nullstill alt (og lukk skrapte luker)</button>
       </footer>
     </div>`;
   overlay.addEventListener('click', (e) => {
@@ -93,6 +102,7 @@ export function openGm() {
     if (reset) {
       const ids = reset.dataset.reset === '*' ? rooms.map((r) => r.id) : [reset.dataset.reset];
       ids.forEach(resetProgress);
+      if (reset.dataset.reset === '*') resetScratched();
       close();
       location.reload();
     }

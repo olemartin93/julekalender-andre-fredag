@@ -8,7 +8,7 @@ import { hashAnswer, normalize } from '../site/js/crypto.js';
 import { rooms } from '../site/js/gm.js';
 import { fasit } from './fasit.mjs';
 
-const [rom1, rom2, rom3, rom4, rom5, rom6, rom7, rom8, , , rom11, , rom13, rom14, rom15] = rooms;
+const [rom1, rom2, rom3, rom4, rom5, rom6, rom7, rom8, , , rom11, , rom13, rom14, rom15, , rom17, , , , rom21, , rom23] = rooms;
 const SITE = fileURLToPath(new URL('../site/', import.meta.url));
 
 for (const room of rooms) {
@@ -78,6 +78,10 @@ test('feil svar og svar fra feil lås avvises', async () => {
     [rom11, 'nissen', ['MEJKBA', 'BKJEM']], // med Anne til slutt / feil retning
     [rom14, 'hash', ['lutefisk']],
     [rom15, 'privat', ['2668', '2773']], // φ og n i stedet for d
+    [rom17, 'en', ['13+6=26']], // urørt
+    [rom17, 'kvadrater', ['30', '14']],
+    [rom21, 'isflak', ['14', '10']],
+    [rom23, 'sql', ['Dukkehus', 'Teleskop']], // glemte OFFSET / brukte <=
   ];
   for (const [room, lockId, wrong] of traps) {
     const lock = room.locks.find((l) => l.id === lockId);
@@ -90,6 +94,7 @@ test('mengde-svar i de nye rommene tåler rekkefølge og skilletegn', async () =
     [rom5, 'postruten', ['Brannstasjonen og Kirka', 'kirka, brannstasjonen']],
     [rom7, 'nim', ['30 28 23 21', '21,23,28,30', '21 og 23 og 28 og 30']],
     [rom8, 'lysbrett', ['E4 D5 D2 C3 B5 B1 A3', 'a3, b1, b5, c3, d2, d5, e4']],
+    [rom17, 'to', ['9 - 4 = 5', '9–4=5']],
     [rom13, 'strekkode', ['7 5 2', '2, 5 og 7', '2 og 5 og 7']],
   ];
   for (const [room, lockId, variants] of cases) {
@@ -123,6 +128,11 @@ test('ingen fasitsvar ligger i klartekst på nettsiden', async () => {
     /\bKRUMKAKE/i, /\bKANELSTANG/i, /\bSNØFNUGG/i, /\bGAVEKORT/i, /\bMEJKB\b/i, /\bPINNEKJØTT/i, /\bSKIBRILLER/i,
     /\bKAKAOMELK/i, /\bTROLLSKOG/i, /\bTOMTE\b/i, /\bPALLELØFTER/i, /\bPEPPERMYNTE/i, /\bHONNINGKAKE/i,
     /\bKLEMENTIN/i, /\blutefisk13\b/i, /\b821\b/, /\bSLEDETUR/i, /\bMARSIPANGRIS/i, /\bJULESTJERNE\b/i,
+    // Rom 16–24. (MISTEL, MANDARIN, KJELKE og GULROT finnes naturlig andre steder, og ISTAP, lurenissen og Sparkesykkel
+    // må stå på siden som en del av gåten.)
+    /\b75333487\b/, /\bSKIHOPP/i, /19\+6=25/, /\b9-4=5\b/, /\bJULEBUKK/i, /\bHERMELIN/i,
+    /\bJULEKLOKKE/i, /\bGULLKANT/i, /\bSPEILBLANK/i, /\bISBRYTER/i, /\bHØVELBENK/i, /\bMØRKETIDA/i,
+    /\bBERLINERKRANSER/i, /\bPEISKOS/i, /\bJULEROSE/i, /\bJULEFRED/i,
   ];
   for await (const file of walk(SITE)) {
     const src = await readFile(file, 'utf8');
