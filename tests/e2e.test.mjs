@@ -6,6 +6,10 @@ import { startServer } from '../scripts/serve.mjs';
 import { rooms } from '../site/js/gm.js';
 import { fasit, hemmeligheter } from './fasit.mjs';
 import { losingPositions } from './lib/solvers.mjs';
+import { stampDir } from '../scripts/stamp.mjs';
+import { cp, mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require('playwright');
@@ -604,6 +608,40 @@ describe('spillmester-meny', () => {
     await page.locator('.gm-overlay [data-reset="rom3"]').click();
     await page.locator('.lock.current[data-lock="vitner"]').waitFor();
     await context.close();
+  });
+});
+
+describe('publisert versjon (med ?v= mot gammel cache)', () => {
+  test('alle lokale skript og stilark hentes med versjon, og alle sider virker', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'julegaate-'));
+    const { server: srv, url } = await (async () => {
+      await cp(new URL('../site/', import.meta.url), dir, { recursive: true });
+      assert.ok((await stampDir(dir, 'test123')) > 40);
+      const { startServer: start } = await import('../scripts/serve.mjs');
+      return start(0, dir);
+    })();
+    try {
+      const { page, context, errors } = await newPage({ ...devices['iPhone 13'] });
+      const unstamped = [];
+      page.on('request', (r) => {
+        const u = new URL(r.url());
+        if (u.origin === new URL(url).origin && /\.(js|css)$/.test(u.pathname) && u.searchParams.get('v') !== 'test123') unstamped.push(u.pathname + u.search);
+      });
+      await page.clock.setFixedTime(new Date('2026-12-15T10:00:00'));
+      await page.goto(url);
+      await page.locator('#calendar .door').nth(23).waitFor();
+      assert.equal(await page.locator('#calendar .door[data-state="open"]').count(), 15);
+      for (const r of rooms) {
+        await page.goto(new URL(r.path, url).href);
+        await page.locator('.lock.current').waitFor();
+      }
+      assert.deepEqual(unstamped, []);
+      assert.deepEqual(errors, []);
+      await context.close();
+    } finally {
+      srv.close();
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 });
 

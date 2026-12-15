@@ -15,12 +15,13 @@ const TYPES = {
   '.png': 'image/png',
 };
 
-export function startServer(port = 0) {
+export function startServer(port = 0, root = ROOT) {
+  const ROOT_DIR = root.endsWith('/') ? root : `${root}/`;
   const server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');
-      let path = normalize(join(ROOT, decodeURIComponent(url.pathname)));
-      if (!path.startsWith(ROOT.replace(/\/$/, ''))) throw new Error('utenfor rot');
+      let path = normalize(join(ROOT_DIR, decodeURIComponent(url.pathname)));
+      if (!path.startsWith(ROOT_DIR.replace(/\/$/, ''))) throw new Error('utenfor rot');
       if ((await stat(path)).isDirectory()) {
         if (!url.pathname.endsWith('/')) {
           res.writeHead(301, { Location: url.pathname + '/' });
