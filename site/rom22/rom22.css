@@ -1,0 +1,96 @@
+/* Rom 22 – verksted */
+
+table.plan {
+  border-collapse: collapse;
+  margin: 14px 0;
+  min-width: 320px;
+}
+.plan th,
+.plan td {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 12px;
+  text-align: left;
+}
+.plan td:nth-child(2) {
+  font-family: var(--mono);
+  text-align: right;
+}
+.kenken {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(100%, 300px);
+  margin: 16px 0;
+  background: #fdf6e8;
+  border: 3px solid #2b1d0e;
+}
+.kk {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid #c8b89a;
+}
+.kk.bt {
+  border-top: 3px solid #2b1d0e;
+}
+.kk.bl {
+  border-left: 3px solid #2b1d0e;
+}
+.kk.bb {
+  border-bottom: 3px solid #2b1d0e;
+}
+.kk.br {
+  border-right: 3px solid #2b1d0e;
+}
+.kk small {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  font: 700 0.75rem var(--mono);
+  color: #2b1d0e;
+}
+.kk input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font: 700 1.5rem var(--sans);
+  color: #1d4ed8;
+}
+table.shelf {
+  border-collapse: collapse;
+  margin: 14px 0;
+}
+.shelf th {
+  font: 700 0.9rem var(--mono);
+  color: var(--accent);
+  padding: 4px 8px;
+}
+.shelf td {
+  padding: 0;
+  border: 1px solid #6b4f2a;
+  background: #3a2a17;
+}
+.shelf button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: 700 1.05rem var(--mono);
+  cursor: pointer;
+}
+.shelf button[data-s='1'] {
+  background: #c98a3c;
+  color: #2b1d0e;
+  box-shadow: inset 0 0 0 3px #8a5a1f;
+}
+.shelf button[data-s='2'] {
+  color: #ffffff40;
+  background: repeating-linear-gradient(45deg, transparent 0 6px, #ffffff12 6px 8px);
+}
+@media (max-width: 420px) {
+  .shelf button {
+    width: 38px;
+    height: 38px;
+  }
+}

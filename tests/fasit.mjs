@@ -86,6 +86,53 @@ export const fasit = {
     kuberot: 'MARSIPANGRIS',
     fermat: 'JULESTJERNE',
   },
+  rom16: {
+    sms: 'MANDARIN',
+    nummer: '75333487',
+    tastatur: 'SKIHOPP',
+  },
+  rom17: {
+    en: '19+6=25',
+    to: '9-4=5',
+    kvadrater: '13',
+  },
+  rom18: {
+    kryssord: 'JULEBUKK',
+    ordgaate: 'ISTAP',
+    anagram: 'MISTEL',
+  },
+  rom19: {
+    maskin: 'GULROT',
+    start: 'KJELKE',
+    stecker: 'HERMELIN',
+    rotorer: 'JULEKLOKKE',
+  },
+  rom20: {
+    farger: 'GULLKANT',
+    blank: 'SPEILBLANK',
+    logg: 'lurenissen',
+  },
+  rom21: {
+    labyrint: 'ISBRYTER',
+    akebakke: '47',
+    isflak: '9',
+  },
+  rom22: {
+    plan: '16',
+    kenken: '3124',
+    kasser: 'HØVELBENK',
+  },
+  rom23: {
+    regex: 'MØRKETIDA',
+    program: '15',
+    sql: 'Sparkesykkel',
+  },
+  rom24: {
+    bacon: 'JULEROSE',
+    grunnstoff: 'BERLINERKRANSER',
+    skinner: 'PEISKOS',
+    juletre: 'JULEFRED',
+  },
 };
 
 // Hemmelige "mellomsvar" som ikke skrives inn som svar, men som testene
@@ -121,5 +168,17 @@ export const hemmeligheter = {
     q2: 61,
     p4: '17780139361801668667',
     q4: '17780139361802668703',
+  },
+  rom18: {
+    kryssordOrd: ['JULAFTEN', 'KULDE', 'LYS', 'GEVIR', 'SNØBALL', 'UGLE', 'KAKAO', 'SKØYTER'],
+    anagramOrd: ['MANDLER', 'ISKREM', 'SNØMANN', 'TALGLYS', 'ENGEL', 'LEKER'],
+  },
+  rom19: {
+    startposisjon: 'Q',
+    rotorer: ['V', 'III', 'I'],
+  },
+  rom24: {
+    baconKlartekst: 'SVARETERJULEROSE',
+    skinner: 4,
   },
 };
