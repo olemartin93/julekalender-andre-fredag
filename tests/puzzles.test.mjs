@@ -13,6 +13,14 @@ import * as r6 from '../site/rom6/data.js';
 import * as r7 from '../site/rom7/data.js';
 import * as r8 from '../site/rom8/data.js';
 import * as r9 from '../site/rom9/data.js';
+import * as r10 from '../site/rom10/data.js';
+import * as r11 from '../site/rom11/data.js';
+import * as r12 from '../site/rom12/data.js';
+import * as r13 from '../site/rom13/data.js';
+import * as r14 from '../site/rom14/data.js';
+import * as r15 from '../site/rom15/data.js';
+import { createHash } from 'node:crypto';
+import { gunzipSync } from 'node:zlib';
 import { fasit, hemmeligheter } from './fasit.mjs';
 import {
   bridgeAndTorch,
@@ -555,3 +563,316 @@ describe('Rom 9 – Nissens hemmelige arkiv', () => {
     assert.equal(word, fasit.rom9.dagboka);
   });
 });
+
+// ---------- Hjelpere for kodingsrommene (uavhengige av sidens egen kode) ----------
+const rot13 = (t) => t.replace(/[a-z]/gi, (c) => {
+  const b = c <= 'Z' ? 65 : 97;
+  return String.fromCharCode(((c.charCodeAt(0) - b + 13) % 26) + b);
+});
+const fromHex = (h) => Buffer.from(h.replace(/\s+/g, ''), 'hex');
+const words = (t) => t.toUpperCase().match(/[A-ZÆØÅ0-9]+/g) ?? [];
+const has = (text, answer) => assert.ok(words(text).includes(normalize(answer)), `«${answer}» finnes ikke i: ${text}`);
+function fromBase32(s) {
+  const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  let bits = '';
+  for (const c of s.replace(/=+$/, '')) {
+    const v = A.indexOf(c);
+    assert.ok(v >= 0, `ugyldig Base32-tegn ${c}`);
+    bits += v.toString(2).padStart(5, '0');
+  }
+  const out = [];
+  for (let i = 0; i + 8 <= bits.length; i += 8) out.push(parseInt(bits.slice(i, i + 8), 2));
+  return Buffer.from(out).toString('utf8');
+}
+const modpow = (b, e, m) => {
+  let r = 1n;
+  b %= m;
+  while (e > 0n) {
+    if (e & 1n) r = (r * b) % m;
+    b = (b * b) % m;
+    e >>= 1n;
+  }
+  return r;
+};
+const modinv = (a, m) => {
+  let [r0, r1, s0, s1] = [((a % m) + m) % m, m, 1n, 0n];
+  while (r1) {
+    const q = r0 / r1;
+    [r0, r1] = [r1, r0 - q * r1];
+    [s0, s1] = [s1, s0 - q * s1];
+  }
+  assert.equal(r0, 1n, 'ingen invers');
+  return ((s0 % m) + m) % m;
+};
+const bigSqrt = (n) => {
+  if (n < 2n) return n;
+  let x = n, y = (x + 1n) / 2n;
+  while (y < x) [x, y] = [y, (y + n / y) / 2n];
+  return x;
+};
+const bigCbrt = (n) => {
+  let lo = 0n, hi = 1n;
+  while (hi ** 3n <= n) hi *= 2n;
+  while (lo < hi) {
+    const mid = (lo + hi + 1n) / 2n;
+    if (mid ** 3n <= n) lo = mid;
+    else hi = mid - 1n;
+  }
+  return lo;
+};
+const intToText = (m) => {
+  let h = m.toString(16);
+  if (h.length % 2) h = '0' + h;
+  return Buffer.from(h, 'hex').toString('utf8');
+};
+const isPrime = (n) => {
+  if (n < 2n) return false;
+  for (const p of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]) {
+    if (n === p) return true;
+    if (n % p === 0n) return false;
+  }
+  let d = n - 1n, s = 0n;
+  while (d % 2n === 0n) [d, s] = [d / 2n, s + 1n];
+  outer: for (const a of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]) {
+    let x = modpow(a, d, n);
+    if (x === 1n || x === n - 1n) continue;
+    for (let i = 1n; i < s; i++) {
+      x = (x * x) % n;
+      if (x === n - 1n) continue outer;
+    }
+    return false;
+  }
+  return true;
+};
+
+describe('Rom 10 – Det digitale julekortet', () => {
+  test('lås 1: Base64-kortet inneholder koden', () => {
+    assert.match(r10.cardBase64, /^[A-Za-z0-9+/]+=*$/);
+    has(Buffer.from(r10.cardBase64, 'base64').toString('utf8'), fasit.rom10.julekort);
+  });
+  test('lås 2: hex-lappen er gyldig UTF-8 og nevner gjenstanden', () => {
+    const text = fromHex(r10.labelHex).toString('utf8');
+    assert.ok(!text.includes('�'));
+    has(text, fasit.rom10.pakkelapp);
+  });
+  test('lås 3: ROT13 gir en gåte med riktig antall bokstaver, uten å røpe svaret', () => {
+    const text = rot13(r10.stampRot13);
+    assert.match(text, /Gratulerer, dere kan ROT13!/);
+    assert.match(text, /seks armer/);
+    assert.match(text, /åtte bokstaver/);
+    assert.equal([...fasit.rom10.gaate].length, 8);
+    assert.ok(!normalize(text).includes(normalize(fasit.rom10.gaate)));
+  });
+});
+
+describe('Rom 11 – Julebordet', () => {
+  test('lås 1: URL-dekoding gir garderobekoden', () => {
+    const msg = new URL(r11.inviteUrl).searchParams.get('melding');
+    has(msg, fasit.rom11.lenke);
+    assert.ok(!r11.inviteUrl.toUpperCase().includes(fasit.rom11.lenke), 'koden står ikke i klartekst i lenka');
+  });
+  test('lås 2: nøyaktig én gavering passer, alle hint trengs, og svaret er forbokstavene fra Anne', () => {
+    const P = r11.santaPeople.map((p) => p.navn);
+    const W = new Set(r11.santaPeople.filter((p) => p.kjonn === 'kvinne').map((p) => p.navn));
+    const preds = [
+      (g) => P.every((p) => W.has(p) !== W.has(g[p])),
+      (g) => g[g.Kari] === 'Anne',
+      (g) => g[g[g.Jonas]] === 'Anne',
+      (g) => g.Kari !== 'Mats',
+    ];
+    assert.equal(preds.length, r11.santaClues.length);
+    // Alle ringer: Anne fast først, resten permutert.
+    const rings = permutations(P.slice(1)).map((rest) => {
+      const order = ['Anne', ...rest];
+      return Object.fromEntries(order.map((p, i) => [p, order[(i + 1) % order.length]]));
+    });
+    assert.equal(rings.length, 120);
+    const ok = (skip) => rings.filter((g) => preds.every((f, i) => i === skip || f(g)));
+    const sol = ok(-1);
+    assert.equal(sol.length, 1);
+    for (let i = 0; i < preds.length; i++) assert.ok(ok(i).length > 1, `hint ${i + 1} er overflødig`);
+    let cur = 'Anne';
+    let initials = '';
+    for (let i = 0; i < 5; i++) {
+      cur = sol[0][cur];
+      initials += cur[0];
+    }
+    assert.equal(initials, fasit.rom11.nissen);
+    const chain = ['Anne'];
+    for (let i = 0; i < 6; i++) chain.push(sol[0][chain.at(-1)]);
+    assert.equal(chain.join(' → '), hemmeligheter.rom11.gaverekke);
+  });
+  test('lås 3: desimalbytene er UTF-8 for retten', () => {
+    const text = Buffer.from(r11.placeCards.split(' ').map(Number)).toString('utf8');
+    assert.equal(normalize(text), normalize(fasit.rom11.bordkort));
+  });
+});
+
+describe('Rom 12 – Grinchens lekkede e-post', () => {
+  test('lås 1: MIME-vedlegget dekodes til huskelista', () => {
+    const text = Buffer.from(r12.attachmentLines.join(''), 'base64').toString('utf8');
+    assert.match(text, /^HUSKELISTE/);
+    has(text.trim().split('\n').at(-1), fasit.rom12.vedlegg);
+  });
+  test('lås 2: Base64 → Gunzip gir planen', () => {
+    const raw = Buffer.from(r12.gzipLines.join(''), 'base64');
+    assert.equal(raw.subarray(0, 2).toString('hex'), '1f8b', 'gzip-signatur');
+    const text = gunzipSync(raw).toString('utf8');
+    has(text, fasit.rom12.gzip);
+    assert.ok(!normalize(raw.toString('latin1')).includes(normalize(fasit.rom12.gzip)));
+  });
+  test('lås 3: bare nøkkelen 24 gir lesbar tekst', () => {
+    const bytes = fromHex(r12.xorHex);
+    const readable = [];
+    for (let k = 0; k < 256; k++) {
+      const t = Buffer.from(bytes.map((b) => b ^ k)).toString('utf8');
+      if (!t.includes('�') && /^[\p{L}\p{N} .,:!?-]+$/u.test(t)) readable.push([k, t]);
+    }
+    assert.equal(readable.length, 1, JSON.stringify(readable));
+    assert.equal(readable[0][0], hemmeligheter.rom12.xorNokkel);
+    has(readable[0][1], fasit.rom12.xor);
+  });
+});
+
+describe('Rom 13 – Gavelageret', () => {
+  const DIR = [[-1, 0], [0, 1], [1, 0], [0, -1]];
+  function expand(p) {
+    const out = [];
+    for (const t of p.match(/\d*\([^)]*\)|\d*[FVH]/g)) {
+      const [, n, body] = t.match(/^(\d*)(.*)$/);
+      const cmds = body.startsWith('(') ? expand(body.slice(1, -1)) : [body];
+      for (let i = 0; i < (n ? Number(n) : 1); i++) out.push(...cmds);
+    }
+    return out;
+  }
+  test('lås 1: programmene holder seg på kartet og staver ordet', () => {
+    const g = r13.grid.map((row) => [...row]);
+    const size = g.length;
+    assert.ok(g.every((row) => row.length === size));
+    assert.equal(g[size - 1][0], '.');
+    const letters = r13.programs.map((p) => {
+      let [r, c, d] = [size - 1, 0, 0];
+      for (const t of expand(p)) {
+        if (t === 'V') d = (d + 3) % 4;
+        else if (t === 'H') d = (d + 1) % 4;
+        else {
+          [r, c] = [r + DIR[d][0], c + DIR[d][1]];
+          assert.ok(r >= 0 && c >= 0 && r < size && c < size, `${p} kjører utenfor kartet`);
+        }
+      }
+      return g[r][c];
+    });
+    assert.equal(letters.join(''), fasit.rom13.robot);
+  });
+  test('lås 2: nøyaktig de oppgitte pakkene har feil kontrollsiffer', () => {
+    const check = (code) => {
+      const s = [...code.slice(0, 12)].reduce((a, x, i) => a + Number(x) * (i % 2 ? 3 : 1), 0);
+      return (10 - (s % 10)) % 10;
+    };
+    assert.equal(check('5901234123457'), 7, 'kjent eksempel');
+    assert.ok(r13.barcodes.every((c) => /^\d{13}$/.test(c)));
+    const fake = r13.barcodes.flatMap((c, i) => (check(c) === Number(c[12]) ? [] : [i + 1]));
+    assert.equal(fake.join(' '), fasit.rom13.strekkode);
+  });
+  test('lås 3: Base32-loggen inneholder koden', () => {
+    assert.match(r13.logBase32, /^[A-Z2-7]+=*$/);
+    has(fromBase32(r13.logBase32), fasit.rom13.logg);
+  });
+});
+
+describe('Rom 14 – Nissens kryptolab', () => {
+  test('lås 1: JWT-en har det hemmelige ordet i nyttelasten', () => {
+    const [header, payload, sig] = r14.token.split('.');
+    assert.equal(JSON.parse(Buffer.from(header, 'base64url')).typ, 'JWT');
+    assert.ok(sig.length > 20);
+    assert.equal(JSON.parse(Buffer.from(payload, 'base64url')).hemmelig_ord, fasit.rom14.jwt);
+  });
+  test('lås 2: løken skrelles med oppskriften i hintet', () => {
+    let t = Buffer.from(r14.onionLines.join(''), 'base64').toString('utf8');
+    assert.match(t, /^[0-9a-f]+$/);
+    t = fromHex(t).toString('utf8');
+    t = [...rot13(t)].reverse().join('');
+    t = Buffer.from(t, 'base64').toString('utf8');
+    has(t, fasit.rom14.lok);
+  });
+  test('lås 3: signaturen gir entydige nøkler, og dekryptering gir passordet', () => {
+    const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const enc = (t, a, b) => t.replace(/[A-Z]/g, (c) => A[(a * A.indexOf(c) + b) % 26]);
+    const keys = [];
+    for (let a = 1; a < 26; a++) {
+      if ([2, 13].some((p) => a % p === 0)) continue;
+      for (let b = 0; b < 26; b++) if (r14.affineCipher.endsWith(enc('HILSEN GRINCHEN', a, b))) keys.push([a, b]);
+    }
+    assert.deepEqual(keys, [[hemmeligheter.rom14.affinA, hemmeligheter.rom14.affinB]]);
+    const [a, b] = keys[0];
+    const dec = Object.fromEntries([...A].map((c) => [enc(c, a, b), c]));
+    const plain = r14.affineCipher.replace(/[A-Z]/g, (c) => dec[c]);
+    assert.match(plain, /TA MED (\w+) SOM PASSORD/);
+    assert.equal(plain.match(/TA MED (\w+) SOM PASSORD/)[1], fasit.rom14.affin);
+  });
+  test('lås 4: nøyaktig ett passord i søkerommet gir hashen', () => {
+    const hits = [];
+    for (const r of r14.dishes)
+      for (let d = 1; d <= 24; d++) {
+        const p = r + String(d).padStart(2, '0');
+        if (createHash('sha256').update(p).digest('hex') === r14.passwordHash) hits.push(p);
+      }
+    assert.deepEqual(hits, [fasit.rom14.hash]);
+  });
+});
+
+describe('Rom 15 – Grinchens RSA-hvelv', () => {
+  test('lås 1: d er den private eksponenten', () => {
+    const { p, q, e } = r15.lock1;
+    assert.ok(isPrime(BigInt(p)) && isPrime(BigInt(q)));
+    const d = modinv(BigInt(e), BigInt((p - 1) * (q - 1)));
+    assert.equal(String(d), fasit.rom15.privat);
+    const n = BigInt(p * q);
+    assert.equal(modpow(modpow(42n, BigInt(e), n), d, n), 42n, 'RSA-runde');
+  });
+  test('lås 2: faktorisering av n og dekryptering bokstav for bokstav', () => {
+    const { n, e, c } = r15.lock2;
+    const factors = [];
+    for (let i = 2; i * i <= n; i++) if (n % i === 0) factors.push(i, n / i);
+    assert.deepEqual(factors, [hemmeligheter.rom15.p2, hemmeligheter.rom15.q2]);
+    const d = modinv(BigInt(e), BigInt((factors[0] - 1) * (factors[1] - 1)));
+    const word = c.map((x) => String.fromCharCode(64 + Number(modpow(BigInt(x), d, BigInt(n))))).join('');
+    assert.equal(word, fasit.rom15.bokstaver);
+  });
+  test('lås 3: c = m³ uten modulo, så kubikkroten gir meldingen', () => {
+    const n = BigInt(r15.lock3.n), c = BigInt(r15.lock3.c);
+    assert.equal(r15.lock3.e, '3');
+    assert.ok(n.toString(2).length >= 500, 'n skal være stor');
+    const m = bigCbrt(c);
+    assert.equal(m ** 3n, c, 'eksakt kubikkrot');
+    assert.ok(m ** 3n < n);
+    assert.equal(modpow(m, 3n, n), c);
+    assert.equal(intToText(m), fasit.rom15.kuberot);
+  });
+  test('lås 4: Fermat faktoriserer n på første forsøk og gir meldingen', () => {
+    const n = BigInt(r15.lock4.n), e = BigInt(r15.lock4.e), c = BigInt(r15.lock4.c);
+    const a = bigSqrt(n) + 1n;
+    const b2 = a * a - n;
+    const b = bigSqrt(b2);
+    assert.equal(b * b, b2, 'første a gir et kvadrattall');
+    const [p, q] = [a - b, a + b];
+    assert.deepEqual([String(p), String(q)], [hemmeligheter.rom15.p4, hemmeligheter.rom15.q4]);
+    assert.ok(isPrime(p) && isPrime(q));
+    assert.ok(q - p < 2_000_000n, 'p og q ligger omtrent en million fra hverandre');
+    const d = modinv(e, (p - 1n) * (q - 1n));
+    assert.equal(intToText(modpow(c, d, n)), fasit.rom15.fermat);
+  });
+  test('hvelv-verktøyene på siden regner riktig', async () => {
+    const h = await import('../site/rom15/hvelv.js');
+    assert.equal(h.inv(13, 2668), 821n);
+    assert.equal(h.pow(615, 2753, 3233), 19n);
+    assert.equal(h.rot(27n, 3), 3n);
+    assert.equal(h.rot(26n, 3), 2n);
+    assert.equal(h.isqrt(10n ** 40n), 10n ** 20n);
+    assert.equal(h.tilTekst(h.tilTall('Snø')), 'Snø');
+    assert.equal(h.gcd(84, 36), 12n);
+    assert.throws(() => h.inv(4, 8));
+    assert.throws(() => h.big('12a'));
+  });
+});
+

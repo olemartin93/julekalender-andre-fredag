@@ -1,0 +1,68 @@
+/* Rom 15 – hvelv-tema */
+
+.vals {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0;
+}
+.vals > div {
+  display: grid;
+  grid-template-columns: minmax(2.5rem, auto) 1fr;
+  gap: 10px;
+  align-items: center;
+}
+.vals dt {
+  font: 700 1rem var(--mono);
+  color: var(--accent);
+}
+.vals dd {
+  margin: 0;
+  min-width: 0;
+}
+.vals .codebox {
+  margin: 4px 0;
+}
+.calc-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+.calc-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.calc-form label[hidden] {
+  display: none;
+}
+.calc-form select,
+.calc-form textarea {
+  font: 0.95rem var(--mono);
+  background: #0008;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+  resize: vertical;
+  word-break: break-all;
+}
+.calc-form .btn {
+  justify-self: start;
+}
+.calc-out {
+  display: block;
+  min-height: 1.6em;
+  font-family: var(--mono);
+  word-break: break-all;
+  color: var(--ok);
+  user-select: all;
+}
+.calc-out.err {
+  color: var(--bad);
+  user-select: auto;
+}
+.cheat ol {
+  margin: 8px 0 0;
+  line-height: 1.6;
+}

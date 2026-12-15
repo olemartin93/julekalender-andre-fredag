@@ -1,0 +1,69 @@
+/* Rom 10 – julekort-tema */
+
+.postcard {
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) 1fr;
+  gap: 16px;
+  align-items: center;
+  background: #fff7ef;
+  color: #3a1d2c;
+  border-radius: 8px;
+  padding: 14px;
+  box-shadow: 0 10px 26px #0008;
+  margin: 14px 0;
+}
+.pc-front {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: radial-gradient(circle at 50% 40%, #2f6b3f, #163420);
+  font-size: 3rem;
+  color: #fff;
+}
+.pc-front span {
+  font: 700 1.2rem var(--display);
+  color: #ffd36e;
+}
+.pc-back p {
+  margin: 4px 0;
+}
+.postcard .muted {
+  color: #8a5a73;
+  word-break: break-all;
+}
+.tag-label {
+  position: relative;
+  background: #f3e4c8;
+  border-radius: 6px 18px 18px 6px;
+  padding: 10px 14px 10px 40px;
+  margin: 14px 0;
+  box-shadow: 0 8px 20px #0008;
+}
+.tag-label .hole {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+.tag-label pre {
+  background: #fffaf0;
+  color: #3a2a12;
+  border-color: #d8c39b;
+}
+.stamp-note pre {
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .postcard {
+    grid-template-columns: 1fr;
+  }
+  .pc-front {
+    aspect-ratio: auto;
+    padding: 12px;
+  }
+}

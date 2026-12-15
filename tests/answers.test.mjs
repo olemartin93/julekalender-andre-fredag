@@ -8,7 +8,7 @@ import { hashAnswer, normalize } from '../site/js/crypto.js';
 import { rooms } from '../site/js/gm.js';
 import { fasit } from './fasit.mjs';
 
-const [rom1, rom2, rom3, rom4, rom5, rom6, rom7, rom8] = rooms;
+const [rom1, rom2, rom3, rom4, rom5, rom6, rom7, rom8, , , rom11, , rom13, rom14, rom15] = rooms;
 const SITE = fileURLToPath(new URL('../site/', import.meta.url));
 
 for (const room of rooms) {
@@ -75,6 +75,9 @@ test('feil svar og svar fra feil lås avvises', async () => {
     [rom7, 'broen', ['37']], // den raskeste følger alle
     [rom7, 'glogg', ['10']], // startet med 3-literen
     [rom5, 'sortering', ['ISBJØNN', 'ISBJRRN']], // grensetilfellene 500 g / 10 år / 5000
+    [rom11, 'nissen', ['MEJKBA', 'BKJEM']], // med Anne til slutt / feil retning
+    [rom14, 'hash', ['lutefisk']],
+    [rom15, 'privat', ['2668', '2773']], // φ og n i stedet for d
   ];
   for (const [room, lockId, wrong] of traps) {
     const lock = room.locks.find((l) => l.id === lockId);
@@ -87,6 +90,7 @@ test('mengde-svar i de nye rommene tåler rekkefølge og skilletegn', async () =
     [rom5, 'postruten', ['Brannstasjonen og Kirka', 'kirka, brannstasjonen']],
     [rom7, 'nim', ['30 28 23 21', '21,23,28,30', '21 og 23 og 28 og 30']],
     [rom8, 'lysbrett', ['E4 D5 D2 C3 B5 B1 A3', 'a3, b1, b5, c3, d2, d5, e4']],
+    [rom13, 'strekkode', ['7 5 2', '2, 5 og 7', '2 og 5 og 7']],
   ];
   for (const [room, lockId, variants] of cases) {
     const lock = room.locks.find((l) => l.id === lockId);
@@ -94,6 +98,8 @@ test('mengde-svar i de nye rommene tåler rekkefølge og skilletegn', async () =
   }
   const nim = rom7.locks.find((l) => l.id === 'nim');
   assert.notEqual(await hashAnswer('rom7', 'nim', '21 23 28', 'set'), nim.hash, 'alle fire må med');
+  const ean = rom13.locks.find((l) => l.id === 'strekkode');
+  assert.notEqual(await hashAnswer('rom13', 'strekkode', '2 5', 'set'), ean.hash, 'alle tre må med');
 });
 
 test('normalize', () => {
@@ -114,6 +120,9 @@ test('ingen fasitsvar ligger i klartekst på nettsiden', async () => {
     /\bMANDELGAVE\b/i, /\bPOLARLYS\b/i, /\bLKBSTD\b/i, /\bMAGNET\b/i, /\bKALENDER\b/i, /\bPEPPERKAKE\b/i,
     /\bMOIP\b/i, /\bLUSEKOFT/i, /\bISBJØRN/i, /\bSUKKERSPINN/i, /\bILSNHJ\b/i, /\b17440\b/, /\bGLITTER\b/i,
     /\bBLINK\b/, /\b10110\b/, /\bBLEKKSPRUT/i, /\bFYRVERKERI/i, /\bENGLER\b/i, /\bSNØKRYSTALL/i,
+    /\bKRUMKAKE/i, /\bKANELSTANG/i, /\bSNØFNUGG/i, /\bGAVEKORT/i, /\bMEJKB\b/i, /\bPINNEKJØTT/i, /\bSKIBRILLER/i,
+    /\bKAKAOMELK/i, /\bTROLLSKOG/i, /\bTOMTE\b/i, /\bPALLELØFTER/i, /\bPEPPERMYNTE/i, /\bHONNINGKAKE/i,
+    /\bKLEMENTIN/i, /\blutefisk13\b/i, /\b821\b/, /\bSLEDETUR/i, /\bMARSIPANGRIS/i, /\bJULESTJERNE\b/i,
   ];
   for await (const file of walk(SITE)) {
     const src = await readFile(file, 'utf8');

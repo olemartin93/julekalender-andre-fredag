@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Julegåten</title>
-    <meta name="description" content="Digitale escaperooms for team – ni julegåter som krever hjernekraft." />
+    <meta name="description" content="Digitale escaperooms for team – femten julegåter som krever hjernekraft – og litt CyberChef." />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,15 +17,16 @@
       <header class="hero">
         <h1>Julegåten</h1>
         <p>
-          Ni digitale escaperooms for team på 3–5 personer. Hvert rom består av flere låser som må
-          åpnes i rekkefølge. Dere trenger logikk, samarbeid – og kanskje nettleserens utviklerverktøy.
+          Femten digitale escaperooms for team på 3–5 personer. Hvert rom består av flere låser som må
+          åpnes i rekkefølge. Dere trenger logikk, samarbeid – og kanskje nettleserens utviklerverktøy
+          eller <a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener">CyberChef</a>.
         </p>
       </header>
 
       <section class="room-group" aria-labelledby="lette">
-        <h2 id="lette">🌟 Lettere rom</h2>
-        <p>Perfekt som oppvarming eller for lag som er nye på escaperooms. Ingen utviklerverktøy – bare logikk.</p>
-        <nav class="rooms" aria-label="Lettere rom">
+        <h2 id="lette">🌟 Lette rom</h2>
+        <p>Perfekt som oppvarming eller for lag som er nye på escaperooms. Ingen utviklerverktøy – bare logikk og litt CyberChef.</p>
+        <nav class="rooms" aria-label="Lette rom">
           <a class="room-card" href="rom4/" data-room="rom4">
             <span class="icon">🍪</span>
             <h2>Pepperkakebakeriet</h2>
@@ -38,19 +39,50 @@
             <p>Karusellen står stille og kassa er låst. Ordsøk, mini-sudoku og en krangel i køen.</p>
             <span class="meta">3 låser · ⭐ · fungerer fint på mobil</span>
           </a>
+          <a class="room-card" href="rom10/" data-room="rom10">
+            <span class="icon">💌</span>
+            <h2>Det digitale julekortet</h2>
+            <p>Et julekort har blitt til rare tegn. Base64, heks og ROT13 – rett inn i CyberChef.</p>
+            <span class="meta">3 låser · ⭐ · CyberChef</span>
+          </a>
+          <a class="room-card" href="rom11/" data-room="rom11">
+            <span class="icon">🍽️</span>
+            <h2>Julebordet</h2>
+            <p>En kryptisk invitasjon, hemmelig nisse uten lapper og bordkort med bare tall.</p>
+            <span class="meta">3 låser · ⭐ · CyberChef</span>
+          </a>
+        </nav>
+      </section>
+
+      <section class="room-group" aria-labelledby="middels">
+        <h2 id="middels">⚡ Middels rom</h2>
+        <p>Litt mer å bite i. Regn med 25–45 minutter per rom.</p>
+        <nav class="rooms" aria-label="Middels rom">
           <a class="room-card" href="rom5/" data-room="rom5">
             <span class="icon">📮</span>
             <h2>Nissens postkontor</h2>
             <p>Brevene har havnet i kaos. Et lurt ønskebrev, en sorteringsmaskin og en postrute uten omveier.</p>
             <span class="meta">3 låser · ⭐⭐</span>
           </a>
+          <a class="room-card" href="rom12/" data-room="rom12">
+            <span class="icon">📧</span>
+            <h2>Grinchens lekkede e-post</h2>
+            <p>Tre e-poster fra Grinchen. Vedlegg i Base64, en pakket plan og en XOR-kryptert beskjed.</p>
+            <span class="meta">3 låser · ⭐⭐ · CyberChef · laptop anbefalt</span>
+          </a>
+          <a class="room-card" href="rom13/" data-room="rom13">
+            <span class="icon">🤖</span>
+            <h2>Gavelageret</h2>
+            <p>Styr lagerroboten, avslør falske strekkoder og les en kryptert logg.</p>
+            <span class="meta">3 låser · ⭐⭐ · CyberChef</span>
+          </a>
         </nav>
       </section>
 
       <section class="room-group" aria-labelledby="vanskelige">
-        <h2 id="vanskelige">🔥 Utfordrende rom</h2>
+        <h2 id="vanskelige">🔥 Vanskelige rom</h2>
         <p>For lag som vil bryne seg. Regn med 35–60 minutter per rom.</p>
-        <nav class="rooms" aria-label="Utfordrende rom">
+        <nav class="rooms" aria-label="Vanskelige rom">
           <a class="room-card" href="rom1/" data-room="rom1">
             <span class="icon">💻</span>
             <h2>Grinchens bakdør</h2>
@@ -87,6 +119,18 @@
             <p>Arkivaren er pensjonert og nøklene borte. Gamle chiffer, klokkesignaler, en bokstavsudoku og nissens dagbok.</p>
             <span class="meta">4 låser · ⭐⭐⭐</span>
           </a>
+          <a class="room-card" href="rom14/" data-room="rom14">
+            <span class="icon">🔐</span>
+            <h2>Nissens kryptolab</h2>
+            <p>JWT i en cookie, en løk av kodinger, et affint chiffer og en hash som må knekkes.</p>
+            <span class="meta">4 låser · ⭐⭐⭐⭐ · CyberChef · laptop påkrevd</span>
+          </a>
+          <a class="room-card" href="rom15/" data-room="rom15">
+            <span class="icon">🗝️</span>
+            <h2>Grinchens RSA-hvelv</h2>
+            <p>Fire RSA-låser med fire klassiske nybegynnerfeil. Kalkulator og gode hint følger med.</p>
+            <span class="meta">4 låser · ⭐⭐⭐⭐ · laptop anbefalt</span>
+          </a>
         </nav>
       </section>
 
@@ -95,6 +139,7 @@
         <ul>
           <li>Del gjerne skjermen og fordel oppgaver – flere hoder tenker bedre enn ett.</li>
           <li>Alt dere trenger finnes på siden (eller «bak» den). Penn og papir er lov. Google er lov.</li>
+          <li>Noen rom krever <a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener">CyberChef</a> – et gratis nettverktøy for å kode og dekode tekst. Åpne det i en egen fane.</li>
           <li>Feil svar gir en kort ventetid. Hint koster 2 minutter ekstra på sluttiden.</li>
           <li>Store/små bokstaver, mellomrom og tegnsetting i svarene spiller ingen rolle.</li>
         </ul>

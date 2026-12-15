@@ -96,6 +96,60 @@ og nullstille fremdrift. Nyttig hvis et lag sitter fast, eller for å teste.
 | 3 · Bokstavsudokuen | `ENGLER` | Løsning: RALENG / EGNLAR / NREAGL / GLAREN / ANRGLE / LEGNRA. Seglene: E, N, G, L, E, R. |
 | 4 · Nissens dagbok | `SNØKRYSTALL` | Linje-ord-bokstav, f.eks. 1-3-3 = nis**s**everkstedet, 4-1-6 = slede**n**, 1-6-3 = sn**ø**dd … |
 
+## Rom 10 – Det digitale julekortet (⭐, ≈ 15–20 min)
+
+Alle låsene løses i [CyberChef](https://gchq.github.io/CyberChef/). Tryllestaven «Magic» finner ofte oppskriften selv.
+
+| Lås | Svar | Løsning |
+| --- | --- | --- |
+| 1 · Julekortet | `KRUMKAKE` | From Base64 ⇒ «God jul fra IT-nissene! Koden til pakkelappen er KRUMKAKE. …» |
+| 2 · Pakkelappen | `KANELSTANG` | From Hex ⇒ «Innhold: 1 stk KANELSTANG (skjør!)» |
+| 3 · Gåten bak frimerket | `SNØFNUGG` | ROT13 ⇒ en gåte: hvit, seks armer, ingen er like, smelter i hånden, åtte bokstaver. |
+
+## Rom 11 – Julebordet (⭐, ≈ 15–25 min)
+
+| Lås | Svar | Løsning |
+| --- | --- | --- |
+| 1 · Invitasjonen | `GAVEKORT` | URL Decode på alt etter `melding=` ⇒ «… Garderobekoden til julebordet er GAVEKORT …» |
+| 2 · Hemmelig nisse | `MEJKB` | Kvinner og menn må stå annenhver gang i ringen. Jonas står rett overfor Anne (hint 3), og hint 2 og 4 gir den eneste ringen: Anne → **M**ats → **E**va → **J**onas → **K**ari → **B**jørn → Anne. |
+| 3 · Bordkortene | `PINNEKJØTT` | From Decimal (skilletegn: Space). 195 152 er «Ø» i UTF-8. |
+
+## Rom 12 – Grinchens lekkede e-post (⭐⭐, ≈ 25–35 min)
+
+| Lås | Svar | Løsning |
+| --- | --- | --- |
+| 1 · Huskelista | `SKIBRILLER` | From Base64 på de to kodelinjene ⇒ huskeliste, siste linje: «Passord til den hemmelige mappa: SKIBRILLER». |
+| 2 · Den pakkede planen | `KAKAOMELK` | From Base64 → Gunzip (`H4sI` = gzip) ⇒ «Kodeord for fase 3: KAKAOMELK». |
+| 3 · Den krypterte beskjeden | `TROLLSKOG` | From Hex → XOR med nøkkel 24 (Decimal) / 18 (Hex) ⇒ «Fase 3 starter ved midnatt. Møtested: TROLLSKOG». |
+
+## Rom 13 – Gavelageret (⭐⭐, ≈ 25–40 min)
+
+| Lås | Svar | Løsning |
+| --- | --- | --- |
+| 1 · Robotprogrammene | `TOMTE` | Start A1, nese mot nord. Endepunkter: D5 **T**, F2 **O**, D7 **M**, D3 **T**, B1 **E**. |
+| 2 · De falske pakkene | `2 5 7` (rekkefølge spiller ingen rolle) | EAN-13: vekt 1,3,1,3 … på de tolv første sifrene; kontrollsiffer = (10 − sum mod 10) mod 10. Pakke 2, 5 og 7 har feil siffer. |
+| 3 · Den krypterte loggen | `PALLELØFTER` | From Base32 ⇒ «LOGG 14.12: Truck 3 parkert. Ny lagersjef-kode: PALLELØFTER». |
+
+## Rom 14 – Nissens kryptolab (⭐⭐⭐⭐, ≈ 40–60 min)
+
+| Lås | Svar | Løsning |
+| --- | --- | --- |
+| 1 · Adgangskortet | `PEPPERMYNTE` | Cookien `nisse_token` (F12 → Application/Storage → Cookies, eller knappen for mobil) er en JWT. JWT Decode ⇒ `"hemmelig_ord": "PEPPERMYNTE"`. |
+| 2 · Løken | `HONNINGKAKE` | From Base64 → From Hex → ROT13 → Reverse → From Base64 ⇒ «Bra jobba! Kodeordet er HONNINGKAKE». |
+| 3 · Det affine chifferet | `KLEMENTIN` | Kjent klartekst «HILSEN GRINCHEN» gir a = 7, b = 11. Affine Cipher Decode ⇒ «MOTET ER FLYTTET TIL LAGERET. TA MED KLEMENTIN SOM PASSORD. HILSEN GRINCHEN». |
+| 4 · Passordhashen | `lutefisk13` | 12 retter × 24 datoer = 288 kandidater; løkken i hint 2 finner den eneste som gir hashen. |
+
+## Rom 15 – Grinchens RSA-hvelv (⭐⭐⭐⭐, ≈ 40–60 min)
+
+Siden har en innebygd kalkulator for store tall og konsollverktøyet `hvelv` (skriv `hvelv` i konsollen).
+
+| Lås | Svar | Løsning |
+| --- | --- | --- |
+| 1 · Den private nøkkelen | `821` | φ = 46 · 58 = 2668, d = 13⁻¹ mod 2668 = 821 (13 · 821 = 10673 = 4 · 2668 + 1). |
+| 2 · Bokstav for bokstav | `SLEDETUR` | 3233 = 53 · 61, φ = 3120, d = 2753. m = c^2753 mod 3233 gir 19 12 5 4 5 20 21 18 = S L E D E T U R. |
+| 3 · Den lille eksponenten | `MARSIPANGRIS` | m³ < n, så c = m³. Kubikkroten av c gjort om til tekst (hex → UTF-8) gir MARSIPANGRIS. |
+| 4 · Naboprimtallene | `JULESTJERNE` | Fermat: a = ⌈√n⌉ gir b² = a² − n som kvadrattall på første forsøk. p = 17780139361801668667, q = 17780139361802668703, d = 65537⁻¹ mod φ, m = c^d mod n ⇒ JULESTJERNE. |
+
 ---
 
 ## Endre svar eller lage nye gåter
